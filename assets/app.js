@@ -8,12 +8,18 @@
 
   /* الأسعار من صورة منيو المطعم اللي بعتها صاحب المطعم — كل سعر مكتوب زي ما هو في المنيو. */
   var CATS = [
-    { id: "weight",   label: "وجبات الوزن" },
-    { id: "arabi",    label: "وجبات عربي" },
+    { id: "shsand",   label: "ساندوتشات الشاورما" },
     { id: "shawarma", label: "وجبات الشاورما العربي" },
+    { id: "arabi",    label: "وجبات عربي" },
+    { id: "weight",   label: "وجبات الوزن" },
+    { id: "diet",     label: "وجبات الدايت" },
     { id: "west",     label: "ساندوتشات الغربي" },
-    { id: "burger",   label: "ساندوتشات البرجر" },
     { id: "boxes",    label: "وجبات الغربي" },
+    { id: "fatat",    label: "وجبات الفتات" },
+    { id: "broast",   label: "بوكسات البروست" },
+    { id: "masa7ab",  label: "فراخ مسحب على الفحم" },
+    { id: "tawfir",   label: "بوكسات ووجبات التوفير" },
+    { id: "burger",   label: "ساندوتشات البرجر" },
     { id: "grill",    label: "وجبات الفراخ الشوية" },
     { id: "pizza",    label: "قسم البيتزا" },
     { id: "manakish", label: "المناقيش" },
@@ -21,14 +27,20 @@
   ];
 
   var DESC = {
-    weight: "الإضافات: عيش سوري وتومية ومخلل.",
-    arabi: "الإضافات: بطاطس وتومية ومخلل وكاتشب.",
+    shsand: "الإضافات من أول الوسط: تومية وفرنساوي ومخلل وكاتشب.",
     shawarma: "الإضافات: محمرة + عيش محمص + تومية + مخلل + كاتشب + كلوسلو (من أول الوجبة الدبل).",
+    arabi: "الإضافات: بطاطس وتومية ومخلل وكاتشب.",
+    weight: "الإضافات: عيش سوري وتومية ومخلل.",
+    diet: "",
     west: "الإضافات: كاتشب ومخلل وبطاطس.",
+    boxes: "الإضافات: تومية عادي + تومية حار + مخلل + كاتشب + عيش كيزر + سوسيس من أول الوجبة الـ٤ قطع.",
+    fatat: "الإضافات: محمرة + عيش محمص + تومية + مخلل + كاتشب + كلوسلو من أول العائلي.",
+    broast: "الإضافات: عيش وارز وتومية ومخلل وبطاطس وكاتشب.",
+    masa7ab: "على الفحم.",
+    tawfir: "",
     burger: "السعر / بالجبنة.",
-    boxes: "",
     grill: "الإضافات: عيش وارز وتومية ومخلل وبطاطس وكاتشب.",
-    pizza: "",
+    pizza: "وسط / كبير.",
     manakish: "",
     adds: "صغير / وسط / كبير."
   };
@@ -38,36 +50,35 @@
     arabiF: "arabi-f", arabiM: "arabi-m",
     weightF: "weight-f", weightM: "weight-m",
     grillQ: "grill-q", grillH: "grill-h", grillW: "grill-w",
-    mealF: "meal-f", mealM: "meal-m", diet: "diet", kids: "kids"
+    mealF: "meal-f", mealM: "meal-m", diet: "diet", kids: "kids",
+    fattaF: "fatta-f", fattaM: "fatta-m"
   };
 
   function it(id, c, n, p, img) { return { id: id, c: c, n: n, p: p, img: img }; }
 
   var ITEMS = [
-    /* weight */
-    it("wt1", "weight", "فراخ — ربع كيلو", 220, IMG.weightF),
-    it("wt2", "weight", "فراخ — نص كيلو", 420, IMG.weightF),
-    it("wt3", "weight", "فراخ — كيلو", 750, IMG.weightF),
-    it("wt4", "weight", "ميكس — ربع كيلو", 235, IMG.weightM),
-    it("wt5", "weight", "ميكس — نص كيلو", 450, IMG.weightM),
-    it("wt6", "weight", "ميكس — كيلو", 825, IMG.weightM),
-    it("wt7", "weight", "لحمة — ربع كيلو", 250, IMG.weightM),
-    it("wt8", "weight", "لحمة — نص كيلو", 475, IMG.weightM),
-    it("wt9", "weight", "لحمة — كيلو", 875, IMG.weightM),
-    it("wt10", "weight", "كفتة لحمة — ربع كيلو", 225, IMG.weightM),
-    it("wt11", "weight", "كفتة لحمة — نص كيلو", 420, IMG.weightM),
-    it("wt12", "weight", "كفتة لحمة — كيلو", 800, IMG.weightM),
-    it("wt13", "weight", "شيش طاووق — ربع كيلو", 220, IMG.weightM),
-    it("wt14", "weight", "شيش طاووق — نص كيلو", 420, IMG.weightM),
-    it("wt15", "weight", "شيش طاووق — كيلو", 750, IMG.weightM),
-    /* arabi */
-    it("ar1", "arabi", "وجبة عربي فراخ", 180, IMG.arabiF),
-    it("ar2", "arabi", "وجبة عربي ميكس", 190, IMG.arabiM),
-    it("ar3", "arabi", "وجبة عربي لحمة", 200, IMG.arabiM),
-    it("ar4", "arabi", "وجبة عربي فاهيتا فراخ", 177, IMG.arabiF),
-    it("ar5", "arabi", "وجبة عربي ميكسيكي حار", 179, IMG.arabiM),
-    it("ar6", "arabi", "وجبة عربي كريسبي", 183, IMG.arabiF),
-    it("ar7", "arabi", "وجبة عربي زنجر", 185, IMG.arabiF),
+    /* shsand */
+    it("ss1", "shsand", "ساندوتش شاورما فراخ — شامي", 57, IMG.sandF),
+    it("ss2", "shsand", "ساندوتش شاورما فراخ — صغير", 77, IMG.sandF),
+    it("ss3", "shsand", "ساندوتش شاورما فراخ — وسط", 87, IMG.sandF),
+    it("ss4", "shsand", "ساندوتش شاورما فراخ — كبير", 98, IMG.sandF),
+    it("ss5", "shsand", "ساندوتش شاورما فراخ — P.ROLL", 135, IMG.sandF),
+    it("ss6", "shsand", "ساندوتش شاورما فراخ — كيزر", 77, IMG.sandF),
+    it("ss7", "shsand", "ساندوتش شاورما فراخ — فرنساوي", 110, IMG.sandF),
+    it("ss8", "shsand", "ساندوتش شاورما ميكس — شامي", 63, IMG.sandM),
+    it("ss9", "shsand", "ساندوتش شاورما ميكس — صغير", 83, IMG.sandM),
+    it("ss10", "shsand", "ساندوتش شاورما ميكس — وسط", 93, IMG.sandM),
+    it("ss11", "shsand", "ساندوتش شاورما ميكس — كبير", 103, IMG.sandM),
+    it("ss12", "shsand", "ساندوتش شاورما ميكس — P.ROLL", 150, IMG.sandM),
+    it("ss13", "shsand", "ساندوتش شاورما ميكس — كيزر", 83, IMG.sandM),
+    it("ss14", "shsand", "ساندوتش شاورما ميكس — فرنساوي", 115, IMG.sandM),
+    it("ss15", "shsand", "ساندوتش شاورما لحمة — شامي", 70, IMG.sandM),
+    it("ss16", "shsand", "ساندوتش شاورما لحمة — صغير", 88, IMG.sandM),
+    it("ss17", "shsand", "ساندوتش شاورما لحمة — وسط", 98, IMG.sandM),
+    it("ss18", "shsand", "ساندوتش شاورما لحمة — كبير", 108, IMG.sandM),
+    it("ss19", "shsand", "ساندوتش شاورما لحمة — P.ROLL", 160, IMG.sandM),
+    it("ss20", "shsand", "ساندوتش شاورما لحمة — كيزر", 88, IMG.sandM),
+    it("ss21", "shsand", "ساندوتش شاورما لحمة — فرنساوي", 120, IMG.sandM),
     /* shawarma */
     it("sh1", "shawarma", "شاورما عربي فراخ — سنجل", 140, IMG.arabiF),
     it("sh2", "shawarma", "شاورما عربي فراخ — دبل", 260, IMG.arabiF),
@@ -84,6 +95,36 @@
     it("sh13", "shawarma", "شاورما عربي لحمة — تريبل", 395, IMG.arabiM),
     it("sh14", "shawarma", "شاورما عربي لحمة — عائلي (٤ افراد)", 515, IMG.arabiM),
     it("sh15", "shawarma", "شاورما عربي لحمة — عائلي (٥ افراد)", 625, IMG.arabiM),
+    /* arabi */
+    it("ar1", "arabi", "وجبة عربي فراخ", 180, IMG.arabiF),
+    it("ar2", "arabi", "وجبة عربي ميكس", 190, IMG.arabiM),
+    it("ar3", "arabi", "وجبة عربي لحمة", 200, IMG.arabiM),
+    it("ar4", "arabi", "وجبة عربي فاهيتا فراخ", 177, IMG.arabiF),
+    it("ar5", "arabi", "وجبة عربي ميكسيكي حار", 179, IMG.arabiM),
+    it("ar6", "arabi", "وجبة عربي كريسبي", 183, IMG.arabiF),
+    it("ar7", "arabi", "وجبة عربي زنجر", 185, IMG.arabiF),
+    /* weight */
+    it("wt1", "weight", "فراخ — ربع كيلو", 220, IMG.weightF),
+    it("wt2", "weight", "فراخ — نص كيلو", 420, IMG.weightF),
+    it("wt3", "weight", "فراخ — كيلو", 750, IMG.weightF),
+    it("wt4", "weight", "ميكس — ربع كيلو", 235, IMG.weightM),
+    it("wt5", "weight", "ميكس — نص كيلو", 450, IMG.weightM),
+    it("wt6", "weight", "ميكس — كيلو", 825, IMG.weightM),
+    it("wt7", "weight", "لحمة — ربع كيلو", 250, IMG.weightM),
+    it("wt8", "weight", "لحمة — نص كيلو", 475, IMG.weightM),
+    it("wt9", "weight", "لحمة — كيلو", 875, IMG.weightM),
+    it("wt10", "weight", "كفتة لحمة — ربع كيلو", 225, IMG.weightM),
+    it("wt11", "weight", "كفتة لحمة — نص كيلو", 420, IMG.weightM),
+    it("wt12", "weight", "كفتة لحمة — كيلو", 800, IMG.weightM),
+    it("wt13", "weight", "شيش طاووق — ربع كيلو", 220, IMG.weightM),
+    it("wt14", "weight", "شيش طاووق — نص كيلو", 420, IMG.weightM),
+    it("wt15", "weight", "شيش طاووق — كيلو", 750, IMG.weightM),
+    /* diet */
+    it("di1", "diet", "وجبة دايت فراخ", 130, IMG.diet),
+    it("di2", "diet", "وجبة دايت ميكس", 140, IMG.diet),
+    it("di3", "diet", "وجبة دايت لحمة", 150, IMG.diet),
+    it("di4", "diet", "وجبة دايت فاهيتا فراخ", 125, IMG.diet),
+    it("di5", "diet", "وجبة دايت ميكسيكي حار", 127, IMG.diet),
     /* west */
     it("we1", "west", "كريسبي — صاج", 105, IMG.sandF),
     it("we2", "west", "كريسبي — كيزر", 80, IMG.sandF),
@@ -118,6 +159,63 @@
     it("we31", "west", "بطاطس بالشيدر — صاج", 68, IMG.sandX),
     it("we32", "west", "بطاطس بالشيدر — كيزر", 65, IMG.sandX),
     it("we33", "west", "بطاطس بالشيدر — فرنساوي", 73, IMG.sandX),
+    /* boxes */
+    it("bx1", "boxes", "وجبة كريسبي — قطعتين", 165, IMG.mealF),
+    it("bx2", "boxes", "وجبة كريسبي — ٤ قطع", 275, IMG.mealF),
+    it("bx3", "boxes", "وجبة كريسبي — ٦ قطع", 360, IMG.mealF),
+    it("bx4", "boxes", "وجبة كريسبي — ٨ قطع", 470, IMG.mealF),
+    it("bx5", "boxes", "وجبة كريسبي — ١٢ قطعة", 670, IMG.mealF),
+    it("bx6", "boxes", "وجبة زنجر — قطعتين", 168, IMG.mealF),
+    it("bx7", "boxes", "وجبة زنجر — ٤ قطع", 278, IMG.mealF),
+    it("bx8", "boxes", "وجبة زنجر — ٦ قطع", 365, IMG.mealF),
+    it("bx9", "boxes", "وجبة زنجر — ٨ قطع", 475, IMG.mealF),
+    it("bx10", "boxes", "وجبة زنجر — ١٢ قطعة", 675, IMG.mealF),
+    it("bx11", "boxes", "وجبة سوبر كرانش — قطعتين", 175, IMG.mealM),
+    it("bx12", "boxes", "وجبة سوبر كرانش — ٤ قطع", 295, IMG.mealM),
+    it("bx13", "boxes", "وجبة سوبر كرانش — ٦ قطع", 390, IMG.mealM),
+    it("bx14", "boxes", "وجبة سوبر كرانش — ٨ قطع", 500, IMG.mealM),
+    it("bx15", "boxes", "وجبة سوبر كرانش — ١٢ قطعة", 710, IMG.mealM),
+    it("bx16", "boxes", "وجبة اسكالوب فراخ — قطعتين", 172, IMG.mealM),
+    it("bx17", "boxes", "وجبة اسكالوب فراخ — ٤ قطع", 285, IMG.mealM),
+    it("bx18", "boxes", "وجبة اسكالوب فراخ — ٦ قطع", 375, IMG.mealM),
+    it("bx19", "boxes", "وجبة اسكالوب فراخ — ٨ قطع", 480, IMG.mealM),
+    it("bx20", "boxes", "وجبة اسكالوب فراخ — ١٢ قطعة", 690, IMG.mealM),
+    /* fatat */
+    it("ft1", "fatat", "فتة فراخ — صغير", 105, IMG.fattaF),
+    it("ft2", "fatat", "فتة فراخ — وسط", 145, IMG.fattaF),
+    it("ft3", "fatat", "فتة فراخ — دبل", 210, IMG.fattaF),
+    it("ft4", "fatat", "فتة فراخ — عائلي", 499, IMG.fattaF),
+    it("ft5", "fatat", "فتة ميكس — صغير", 113, IMG.fattaM),
+    it("ft6", "fatat", "فتة ميكس — وسط", 155, IMG.fattaM),
+    it("ft7", "fatat", "فتة ميكس — دبل", 230, IMG.fattaM),
+    it("ft8", "fatat", "فتة ميكس — عائلي", 525, IMG.fattaM),
+    it("ft9", "fatat", "فتة لحمة — صغير", 120, IMG.fattaM),
+    it("ft10", "fatat", "فتة لحمة — وسط", 165, IMG.fattaM),
+    it("ft11", "fatat", "فتة لحمة — دبل", 250, IMG.fattaM),
+    it("ft12", "fatat", "فتة لحمة — عائلي", 550, IMG.fattaM),
+    it("ft13", "fatat", "فتة فاهيتا فراخ — صغير", 100, IMG.fattaF),
+    it("ft14", "fatat", "فتة فاهيتا فراخ — وسط", 135, IMG.fattaF),
+    it("ft15", "fatat", "فتة فاهيتا فراخ — وسط بالجبنة", 145, IMG.fattaF),
+    it("ft16", "fatat", "فتة ميكسيكي حار — صغير", 102, IMG.fattaM),
+    it("ft17", "fatat", "فتة ميكسيكي حار — وسط", 137, IMG.fattaM),
+    it("ft18", "fatat", "فتة ميكسيكي حار — وسط بالجبنة", 147, IMG.fattaM),
+    it("ft19", "fatat", "وجبة ريزو — صغير", 105, IMG.fattaM),
+    /* broast */
+    it("br1", "broast", "بروست — قطعتين", 120, IMG.mealF),
+    it("br2", "broast", "بروست — ٣ قطع", 180, IMG.mealF),
+    it("br3", "broast", "بروست — ٤ قطع", 240, IMG.mealF),
+    it("br4", "broast", "بروست — ٦ قطع", 360, IMG.mealF),
+    it("br5", "broast", "بروست — ٨ قطع", 480, IMG.mealF),
+    it("br6", "broast", "بروست — ١٢ قطعة", 699, IMG.mealF),
+    /* masa7ab */
+    it("ms1", "masa7ab", "نص فرخة مسحب", 250, IMG.grillH),
+    it("ms2", "masa7ab", "فرخة مسحب كاملة", 470, IMG.grillW),
+    it("ms3", "masa7ab", "نص فرخة بالعضم", 180, IMG.grillH),
+    it("ms4", "masa7ab", "فرخة كاملة بالعضم", 350, IMG.grillW),
+    /* tawfir */
+    it("tw1", "tawfir", "بوكس حسنين عربي", 470, IMG.mealF),
+    it("tw2", "tawfir", "بوكس شلتو", 180, IMG.mealM),
+    it("tw3", "tawfir", "بوكس الشلة الكبيرة", 350, IMG.mealF),
     /* burger */
     it("bu1", "burger", "برجر سينجل", 120, IMG.sandM),
     it("bu2", "burger", "برجر سينجل بالجبنة", 145, IMG.sandM),
@@ -127,10 +225,6 @@
     it("bu6", "burger", "برجر دبل بالجبنة", 230, IMG.sandM),
     it("bu7", "burger", "برجر دبل كومبو", 210, IMG.sandM),
     it("bu8", "burger", "برجر دبل كومبو بالجبنة", 260, IMG.sandM),
-    /* boxes */
-    it("bx1", "boxes", "بوكس حسنين عربي", 470, IMG.mealF),
-    it("bx2", "boxes", "بوكس شلتو", 180, IMG.mealM),
-    it("bx3", "boxes", "بوكس الشلة الكبيرة", 350, IMG.mealF),
     /* grill */
     it("gr1", "grill", "ربع ورك", 120, IMG.grillQ),
     it("gr2", "grill", "ربع صدر", 135, IMG.grillQ),
@@ -160,6 +254,10 @@
     it("pz18", "pizza", "بيتزا ميكس جبن — كبير", 199, IMG.arabiM),
     it("pz19", "pizza", "بيتزا الفصول الأربعة — وسط", 150, IMG.arabiM),
     it("pz20", "pizza", "بيتزا الفصول الأربعة — كبير", 199, IMG.arabiM),
+    it("pz21", "pizza", "بيتزا تونة — وسط", 150, IMG.arabiM),
+    it("pz22", "pizza", "بيتزا تونة — كبير", 199, IMG.arabiM),
+    it("pz23", "pizza", "بيتزا نوتيلا — وسط", 105, IMG.arabiM),
+    it("pz24", "pizza", "بيتزا نوتيلا — كبير", 145, IMG.arabiM),
     /* manakish */
     it("mn1", "manakish", "منقوشة شاورما فراخ", 60, IMG.arabiF),
     it("mn2", "manakish", "منقوشة شاورما ميكس", 65, IMG.arabiF),
@@ -174,6 +272,8 @@
     it("mn11", "manakish", "منقوشة زعتر", 30, IMG.arabiF),
     it("mn12", "manakish", "منقوشة زعتر بالعسل", 40, IMG.arabiF),
     it("mn13", "manakish", "منقوشة نوتيلا", 40, IMG.arabiF),
+    it("mn14", "manakish", "منقوشة نوتيلا بالموز", 45, IMG.arabiF),
+    it("mn15", "manakish", "منقوشة عيش بالجبنة", 50, IMG.arabiF),
     /* adds */
     it("ad1", "adds", "تومية عادية — صغير", 14, IMG.diet),
     it("ad2", "adds", "تومية عادية — وسط", 30, IMG.diet),
@@ -189,7 +289,11 @@
     it("ad12", "adds", "صوص — كبير", 50, IMG.diet),
     it("ad13", "adds", "ارز — صغير", 30, IMG.diet),
     it("ad14", "adds", "ارز — وسط", 40, IMG.diet),
-    it("ad15", "adds", "ارز — كبير", 50, IMG.diet)
+    it("ad15", "adds", "ارز — كبير", 50, IMG.diet),
+    it("ad16", "adds", "محمرة — وسط", 25, IMG.diet),
+    it("ad17", "adds", "محمرة بالجبنة — وسط", 40, IMG.diet),
+    it("ad18", "adds", "بافت بطاطس — وسط", 35, IMG.diet),
+    it("ad19", "adds", "بافت بطاطس — كبير", 45, IMG.diet)
   ];
 
   /* مناطق التوصيل — الأسماء من مناطق التوصيل المسجّلة للمطعم، والرسوم مبدئية (المطعم لسه ما حددهاش). */
@@ -203,7 +307,7 @@
     { id: "z7", name: "مجاويش", fee: 25, ph: 1 }
   ];
 
-  var TOP = ["bx1", "sh1", "wt1", "gr1", "pz1", "mn1"];
+  var TOP = ["ss5", "sh1", "bx1", "ft1", "br4", "ms2", "tw1", "gr1"];
 
   /* ---------- state ---------- */
   var CART_KEY = "hsn-cart-v1";
