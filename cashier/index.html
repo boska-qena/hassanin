@@ -57,10 +57,22 @@ body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;backgroun
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:60}
 .toast span{background:#241f1a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.25s}
 .toast span.on{opacity:1}
+.o-badges{margin:0 0 6px}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#eef4ef;color:#1f6f4a;border:1px solid #cfe3d6}
+.badge.pk{background:#fff3e6;color:#8a5a1a;border-color:#f0d9b8}
+.tm{display:inline-block;margin-inline-start:8px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px}
+.tm.g{background:#e7f6ec;color:#1f6f4a}
+.tm.a{background:#fdf1d8;color:#8a5a1a}
+.tm.r{background:#fdeaea;color:#b3261e}
+[data-fm].on{background:var(--acc);border-color:var(--acc);color:#fff}
+.undo{position:fixed;inset-inline:0;bottom:70px;display:flex;justify-content:center;align-items:center;z-index:70;pointer-events:none}
+.undo span{background:#241f1a;color:#fff;padding:10px 16px;border-radius:999px 0 0 999px;font-size:13px}
+.undo button{pointer-events:auto;background:var(--acc);color:#fff;border:0;border-radius:0 999px 999px 0;padding:10px 18px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.undo[hidden]{display:none}
 #printArea{display:none}
 @media print{
   body{background:#fff}
-  .top,.board,.gate,.toast{display:none!important}
+  .top,.board,.gate,.toast,.undo{display:none!important}
   #printArea{display:block;width:72mm;font-family:Tahoma,Arial,sans-serif;font-size:12px;color:#000}
   #printArea h1{font-size:15px;margin:0 0 2px;text-align:center}
   #printArea .c{text-align:center;font-size:11px;margin-bottom:6px}
@@ -85,6 +97,12 @@ body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;backgroun
   <div class="sp"></div>
   <span id="clock"></span>
 </div>
+<div class="top" style="background:#2e2823;padding:8px 14px;gap:8px;border-top:1px solid rgba(255,255,255,.08)">
+  <input id="q" type="search" placeholder="دوّر برقم الطلب أو التليفون…" style="flex:1;max-width:300px;border-radius:9px;border:1px solid #4a423a;background:#1c1815;color:#fff;padding:8px 10px;font:inherit;font-size:13px">
+  <button class="btn ghost on" data-fm="all" type="button">الكل</button>
+  <button class="btn ghost" data-fm="delivery" type="button">🛵 توصيل</button>
+  <button class="btn ghost" data-fm="pickup" type="button">🥡 استلام</button>
+</div>
 
 <div class="board">
   <div class="col" data-st="new"><h3>طلبات جديدة <span id="cNew">0</span></h3><div id="lNew"></div></div>
@@ -102,9 +120,10 @@ body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;backgroun
     <div class="gate-err" id="pinErr"></div>
   </div>
 </div>
+<div class="undo" id="undoBar" hidden><span id="undoTxt"></span><button id="undoBtn" type="button">تراجع</button></div>
 <div class="toast"><span id="toastMsg"></span></div>
 <div id="printArea"></div>
 <script src="../assets/config.js?v=2"></script>
-<script src="../assets/cashier.js?v=2"></script>
+<script src="../assets/cashier.js?v=3"></script>
 </body>
 </html>

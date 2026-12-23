@@ -158,7 +158,7 @@
   }
 
   function render() {
-    var html = tab === "items" ? itemsHTML() : tab === "cats" ? catsHTML() : tab === "zones" ? zonesHTML() : tab === "info" ? infoHTML() : backupHTML();
+    var html = tab === "items" ? itemsHTML() : tab === "cats" ? catsHTML() : tab === "info" ? infoHTML() : backupHTML();
     $("wrap").innerHTML = html;
     counts();
     document.querySelectorAll("#tabs .tab").forEach(function (t) {

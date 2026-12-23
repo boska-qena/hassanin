@@ -313,11 +313,14 @@
   var CART_KEY = "hsn-cart-v1";
   var ORDER_KEY = "hsn-order-v1";
   var ZONE_KEY = "hsn-zone-v1";
+  var MODE_KEY = "hsn-mode-v1";
 
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}") || {}; } catch (e) { cart = {}; }
   var zone = null;
   try { zone = JSON.parse(localStorage.getItem(ZONE_KEY) || "null"); } catch (e) { zone = null; }
+  var mode = "delivery";
+  try { mode = localStorage.getItem(MODE_KEY) === "pickup" ? "pickup" : "delivery"; } catch (e) { mode = "delivery"; }
   var pin = null;
   var step = 1;
   var query = "";
@@ -351,7 +354,7 @@
   }
   function count() { return rows().reduce(function (s, r) { return s + r.q; }, 0); }
   function subtotal() { return rows().reduce(function (s, r) { return s + r.q * r.p; }, 0); }
-  function fee() { return zone ? zone.fee : 0; }
+  function fee() { return 0; }
   function total() { return subtotal() + fee(); }
   function norm(s) { return String(s || "").replace(/[\u064B-\u0652\u0670]/g, "").replace(/\s+/g, " ").trim(); }
 
@@ -466,7 +469,7 @@
           '<div class="fact"><b><bdi dir="ltr">010 10603102</bdi></b><span>للتوصيل والاستفسار</span></div>' +
         '</div>' +
         '<h3>التوصيل</h3>' +
-        '<p>التوصيل داخل قنا حسب المنطقة، والرسوم بتظهر في خطوة الموقع قبل إرسال الطلب.</p>' +
+        '<p>التوصيل داخل قنا. بنكلمك على التليفون بعد الطلب لتأكيد العنوان ووقت التوصيل.</p>' +
         '<h3>مكاننا</h3>' +
         '<div class="map-embed"><iframe src="https://maps.google.com/maps?q=' + REST.lat + ',' + REST.lon + '&amp;z=16&amp;hl=ar&amp;output=embed" title="خريطة موقع حسنين" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
       '</div>';
@@ -477,7 +480,7 @@
       '<div class="prose">' +
         '<h3>الطلبات</h3><p>الطلب بيتبعت للمطعم على واتساب من خلال الموقع، والمطعم بيكلمك على الرقم اللي كتبته لتأكيد الطلب.</p>' +
         '<h3>الأسعار</h3><p>الأسعار بالجنيه المصري زي ما هي مكتوبة في منيو المطعم.</p>' +
-        '<h3>التوصيل</h3><p>رسوم التوصيل حسب المنطقة، وبتظهر قبل إرسال الطلب. التوصيل داخل قنا فقط.</p>' +
+        '<h3>الطلب والتوصيل</h3><p>الطلب بيتبعت للمطعم على طول، والمطعم بيكلمك على تليفونك لتأكيد العنوان ووقت التوصيل. الدفع عند الاستلام. التوصيل داخل قنا.</p>' +
         '<h3>الصور</h3><p>صور الأصناف توضيحية، والصور الفعلية بتتحدّث من إدارة المطعم.</p>' +
         '<h3>الخصوصية</h3><p>بنستخدم اسمك ورقمك ومكانك لتوصيل الطلب بس. مفيش بيانات بتتباع لأي جهة تانية.</p>' +
       '</div>';
@@ -505,7 +508,7 @@
           '<li><b>التوصيل</b><span>بيتحدد معاك على التليفون.</span></li>' +
         '</ol>' +
         '<div class="bill"><div class="bill-row"><span>الطلبات</span><b>' + money(last.sub) + ' ج.م</b></div>' +
-        '<div class="bill-row"><span>التوصيل — ' + esc(last.zone) + '</span><b>' + money(last.fee) + ' ج.م</b></div>' +
+        '' +
         '<div class="bill-row bill-total"><span>الإجمالي</span><b>' + money(last.total) + ' ج.م</b></div></div>' +
         '<ul class="track-lines">' + lines + '</ul>' +
         '<a class="btn btn-ghost btn-wide" href="tel:+201010603102">اتصل بالمطعم</a>' +
@@ -614,9 +617,9 @@
     step = n;
     document.getElementById("pane1").hidden = n !== 1;
     document.getElementById("pane2").hidden = n !== 2;
-    document.getElementById("pane3").hidden = n !== 3;
+    var p3 = document.getElementById("pane3"); if (p3) p3.hidden = n !== 3;
     document.getElementById("orderOk").hidden = true;
-    document.getElementById("cartTitle").textContent = n === 1 ? "السلة" : (n === 2 ? "منطقة التوصيل" : "بيانات الطلب");
+    document.getElementById("cartTitle").textContent = n === 1 ? "السلة" : "بيانات الطلب";
     Array.prototype.forEach.call(document.querySelectorAll("#steps li"), function (li) {
       var s = Number(li.dataset.step);
       if (s === n) li.setAttribute("aria-current", "step");
@@ -652,8 +655,36 @@
     var name = document.getElementById("locName");
     if (name) name.textContent = zone ? zone.name : "اختر المنطقة...";
     var b3 = document.getElementById("toStep3");
-    if (b3) b3.disabled = !zone;
+    if (b3) b3.disabled = mode === "pickup" ? false : !zone;
+    var dbox = document.getElementById("deliveryBox");
+    if (dbox) dbox.hidden = mode === "pickup";
+    var pnote = document.getElementById("pickupNote");
+    if (pnote) pnote.hidden = mode !== "pickup";
+    var tog = document.getElementById("modeTog");
+    if (tog) {
+      Array.prototype.forEach.call(tog.querySelectorAll("button"), function (b) {
+        b.classList.toggle("on", b.getAttribute("data-mode") === mode);
+      });
+    }
+    if (name && mode === "pickup") name.textContent = "استلام من الفرع";
   }
+
+  function setMode(m) {
+    mode = m === "pickup" ? "pickup" : "delivery";
+    try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
+    paintZones(); paintCart();
+    if (typeof refreshSend === "function") refreshSend();
+  }
+
+  (function () {
+    var tog = document.getElementById("modeTog");
+    if (!tog) return;
+    tog.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-mode]") : null;
+      if (!b) return;
+      setMode(b.getAttribute("data-mode"));
+    });
+  })();
   function pickZone(id) {
     zone = ZONES.filter(function (z) { return z.id === id; })[0] || null;
     try { localStorage.setItem(ZONE_KEY, JSON.stringify(zone)); } catch (e) {}
@@ -669,7 +700,7 @@
     var sub = subtotal(), f = fee();
     el.innerHTML =
       '<div class="bill-row"><span>الطلبات</span><b>' + money(sub) + ' ج.م</b></div>' +
-      '<div class="bill-row"><span>التوصيل' + (zone ? ' — ' + esc(zone.name) : '') + '</span><b>' + (zone ? money(f) + ' ج.م' : 'يتحدد بعد اختيار المنطقة') + '</b></div>' +
+      '<div class="bill-row"><span>الدفع</span><b>عند الاستلام</b></div>' +
       '<div class="bill-row bill-total"><span>الإجمالي</span><b>' + money(sub + f) + ' ج.م</b></div>';
   }
 
@@ -703,18 +734,17 @@
   var sendBtn = document.getElementById("waSend");
   var nameIn = document.getElementById("coName");
   var phoneIn = document.getElementById("coPhone");
-  var addrIn = document.getElementById("coAddr");
+  var addrIn = document.getElementById("coAddr") || { value: "" };
   var noteIn = document.getElementById("coNote");
   var hint = document.getElementById("coHint");
 
   function phoneOk(v) { return /^01[0125]\d{8}$/.test(String(v || "").replace(/[^\d]/g, "")); }
   function refreshSend() {
     if (!sendBtn) return;
-    var ok = rows().length > 0 && phoneOk(phoneIn.value) && !!zone;
+    var ok = rows().length > 0 && phoneOk(phoneIn.value);
     sendBtn.disabled = !ok;
     if (hint) {
       hint.textContent = !rows().length ? "اختار صنف الأول." :
-        !zone ? "اختار منطقة التوصيل." :
         !phoneOk(phoneIn.value) ? "اكتب رقم موبايل صحيح (١١ رقم)." : "";
     }
   }
@@ -735,7 +765,7 @@
       lines.join("\n"),
       "",
       "الطلبات: " + order.sub + " ج.م",
-      "التوصيل (" + order.zone + "): " + order.fee + " ج.م",
+      "الدفع: عند الاستلام",
       "الإجمالي: " + order.total + " ج.م",
       "",
       "الاسم: " + order.name,
@@ -747,21 +777,22 @@
   }
 
   if (sendBtn) sendBtn.addEventListener("click", function () {
-    if (!rows().length || !phoneOk(phoneIn.value) || !zone) { refreshSend(); return; }
+    if (!rows().length || !phoneOk(phoneIn.value)) { refreshSend(); return; }
     var lines = rows().map(function (r) { return { id: r.id, n: r.n, p: r.p, q: r.q }; });
     var order = {
       no: orderNo(),
       when: new Date().toLocaleString("ar-EG", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }),
       lines: lines,
       sub: subtotal(),
-      fee: zone.fee,
-      total: subtotal() + zone.fee,
-      zone: zone.name,
+      fee: 0,
+      total: subtotal(),
+      mode: "delivery",
+      zone: "",
       name: String(nameIn.value || "").trim().slice(0, 60),
       phone: String(phoneIn.value || "").replace(/[^\d]/g, ""),
-      addr: String(addrIn.value || "").trim().slice(0, 200),
+      addr: "",
       note: String(noteIn.value || "").trim().slice(0, 200),
-      pin: pin
+      pin: null
     };
     if (API) {
       fetch(API + "/api/order", {
@@ -775,7 +806,7 @@
     document.getElementById("orderNo").textContent = order.no;
     document.getElementById("orderWa").href = url;
     document.getElementById("orderOk").hidden = false;
-    document.getElementById("pane3").hidden = true;
+    var p3b = document.getElementById("pane3"); if (p3b) p3b.hidden = true;
     document.getElementById("steps").hidden = true;
     document.getElementById("cartTitle").textContent = "تم تجهيز الطلب";
     cart = {}; save(); paintCart();
@@ -789,7 +820,7 @@
     closePanels();
     nameIn.value = ""; phoneIn.value = ""; addrIn.value = ""; noteIn.value = "";
     pin = null;
-    document.getElementById("pinState").textContent = "لسه محددتش موقع";
+    var ps = document.getElementById("pinState"); if (ps) ps.textContent = "لسه محددتش موقع";
     setStep(1);
     if ((location.hash || "").indexOf("track") > -1) route();
   });
@@ -825,7 +856,7 @@
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); }
     setTimeout(function () { if (pinMap) pinMap.invalidateSize(); }, 150);
   }
-  document.getElementById("pinBtn").addEventListener("click", openPin);
+  var pinBtnEl = document.getElementById("pinBtn"); if (pinBtnEl) pinBtnEl.addEventListener("click", openPin);
   document.getElementById("pinHere").addEventListener("click", function () {
     var b = this;
     if (!navigator.geolocation) { toast("جهازك مش بيدعم تحديد الموقع"); return; }
@@ -881,12 +912,11 @@
   });
 
   document.getElementById("tabCart").addEventListener("click", function () { openCart(1); });
-  document.getElementById("locBtn").addEventListener("click", function () { paintZones(); openPanel(locDrawer); });
+  var locBtnEl = document.getElementById("locBtn");
+  if (locBtnEl) locBtnEl.addEventListener("click", function () { paintZones(); openPanel(locDrawer); });
   scrim.addEventListener("click", closePanels);
-  document.getElementById("toStep2").addEventListener("click", function () { setStep(2); paintZones(); });
-  document.getElementById("toStep3").addEventListener("click", function () { setStep(3); paintBill(); refreshSend(); });
-  document.getElementById("back1").addEventListener("click", function () { setStep(1); });
-  document.getElementById("back2").addEventListener("click", function () { setStep(2); });
+  document.getElementById("toStep2").addEventListener("click", function () { setStep(2); paintBill(); refreshSend(); });
+  var b1 = document.getElementById("back1"); if (b1) b1.addEventListener("click", function () { setStep(1); });
 
   /* ---------- search ---------- */
   var qIn = document.getElementById("q");

@@ -13,7 +13,7 @@
 <link rel="icon" href="brand/hassanin-logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="stylesheet" href="assets/app.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,11 +39,6 @@
       <img src="brand/hassanin-logo.svg" width="44" height="44" alt="">
       <span class="tb-brand-txt"><b>حسنين</b><small>HASSANIN</small></span>
     </a>
-    <button class="tb-loc" id="locBtn" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-      <span class="tb-loc-txt"><small>التوصيل إلى</small><b id="locName">اختر المنطقة...</b></span>
-    </button>
-    <button class="tb-change" id="changeBtn" type="button" data-act="open-loc">تغيير</button>
   </div>
   <form class="tb-search" id="searchForm" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -145,49 +140,30 @@
   <div class="dr-body" id="cartBody">
     <ol class="steps" id="steps">
       <li data-step="1" aria-current="step"><b>1</b><span>السلة</span></li>
-      <li data-step="2"><b>2</b><span>الموقع</span></li>
-      <li data-step="3"><b>3</b><span>البيانات</span></li>
+      <li data-step="2"><b>2</b><span>البيانات</span></li>
     </ol>
 
     <section class="step-pane" id="pane1">
       <div id="cartItems"></div>
       <div class="cart-sum"><span>الإجمالي</span><b><span id="cartTotal">0</span> ج.م</b></div>
-      <p class="cart-note">التوصيل بيتحدد في الخطوة الجاية حسب المنطقة.</p>
+      <p class="cart-note">الدفع عند الاستلام. هنتواصل معاك على التليفون لتأكيد العنوان.</p>
       <div class="cart-foot">
-        <button class="btn btn-solid btn-wide" id="toStep2" type="button">التالي: الموقع</button>
+        <button class="btn btn-solid btn-wide" id="toStep2" type="button">التالي: البيانات</button>
         <p class="co-hint" id="hint1"></p>
       </div>
     </section>
 
     <section class="step-pane" id="pane2" hidden>
-      <p class="dr-label" style="margin-top:0">منطقة التوصيل</p>
-      <div id="zoneList" class="zones"></div>
-      <label class="fld" style="margin-top:12px"><span>أقرب علامة مميزة (اختياري)</span><textarea id="coAddr" rows="2" maxlength="200" placeholder="الشارع أو مكان معروف جنبك"></textarea></label>
-      <div class="co-pin">
-        <button class="pin-btn" id="pinBtn" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>
-          حدد موقعك على الخريطة
-        </button>
-        <span class="pin-state" id="pinState">لسه محددتش موقع</span>
-      </div>
-      <p class="cart-note">التوصيل بيتحسب حسب المنطقة، والسعر النهائي بيظهر قبل الإرسال.</p>
-      <div class="cart-foot">
-        <button class="btn btn-solid btn-wide" id="toStep3" type="button" disabled>التالي: البيانات</button>
-        <button class="btn btn-ghost btn-wide" id="back1" type="button" style="margin-top:8px">رجوع للسلة</button>
-        <p class="co-hint" id="hint2"></p>
-      </div>
-    </section>
-
-    <section class="step-pane" id="pane3" hidden>
       <div class="co">
         <label class="fld"><span>الاسم</span><input id="coName" type="text" autocomplete="name" maxlength="60" placeholder="اسمك"></label>
         <label class="fld"><span>التليفون</span><input id="coPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx"></label>
         <label class="fld"><span>ملاحظات (اختياري)</span><textarea id="coNote" rows="2" maxlength="200" placeholder="مثلاً: بدون بصل، أو تومية زيادة"></textarea></label>
       </div>
       <div class="bill" id="bill"></div>
+      <p class="cart-note">هنكلمك على التليفون لتأكيد العنوان ووقت التوصيل.</p>
       <div class="cart-foot">
         <button class="btn btn-solid btn-wide" id="waSend" type="button" disabled>أرسل الطلب على واتساب</button>
-        <button class="btn btn-ghost btn-wide" id="back2" type="button" style="margin-top:8px">رجوع للموقع</button>
+        <button class="btn btn-ghost btn-wide" id="back1" type="button" style="margin-top:8px">رجوع للسلة</button>
         <p class="co-hint" id="coHint"></p>
       </div>
     </section>
@@ -246,6 +222,6 @@
 
 <script src="assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="assets/config.js?v=1"></script>
-<script src="assets/app.js?v=6" defer></script>
+<script src="assets/app.js?v=7" defer></script>
 </body>
 </html>
