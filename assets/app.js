@@ -779,8 +779,10 @@
   if (sendBtn) sendBtn.addEventListener("click", function () {
     if (!rows().length || !phoneOk(phoneIn.value)) { refreshSend(); return; }
     var lines = rows().map(function (r) { return { id: r.id, n: r.n, p: r.p, q: r.q }; });
+    var _no = orderNo();
     var order = {
-      no: orderNo(),
+      no: _no,
+      code: _no,
       when: new Date().toLocaleString("ar-EG", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }),
       lines: lines,
       sub: subtotal(),
