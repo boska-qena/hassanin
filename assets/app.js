@@ -321,6 +321,9 @@
   try { zone = JSON.parse(localStorage.getItem(ZONE_KEY) || "null"); } catch (e) { zone = null; }
   var mode = "delivery";
   try { mode = localStorage.getItem(MODE_KEY) === "pickup" ? "pickup" : "delivery"; } catch (e) { mode = "delivery"; }
+  var MEM_KEY = "hsn-customer-v1";
+  var mem = {};
+  try { mem = JSON.parse(localStorage.getItem(MEM_KEY) || "{}") || {}; } catch (e) { mem = {}; }
   var pin = null;
   var step = 1;
   var query = "";
@@ -746,6 +749,8 @@
   var sendBtn = document.getElementById("waSend");
   var nameIn = document.getElementById("coName");
   var phoneIn = document.getElementById("coPhone");
+  if (nameIn && mem.name) nameIn.value = mem.name;
+  if (phoneIn && mem.phone) phoneIn.value = mem.phone;
   var addrIn = document.getElementById("coAddr") || { value: "" };
   var noteIn = document.getElementById("coNote");
   var hint = document.getElementById("coHint");
@@ -813,6 +818,7 @@
     };
     function showDone(code) {
       try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+      try { localStorage.setItem(MEM_KEY, JSON.stringify({ name: order.name, phone: order.phone })); } catch (e) {}
       document.getElementById("orderNo").textContent = code || order.no;
       document.getElementById("orderOk").hidden = false;
       var p3b = document.getElementById("pane3"); if (p3b) p3b.hidden = true;
