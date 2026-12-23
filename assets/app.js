@@ -354,7 +354,14 @@
   }
   function count() { return rows().reduce(function (s, r) { return s + r.q; }, 0); }
   function subtotal() { return rows().reduce(function (s, r) { return s + r.q * r.p; }, 0); }
-  function fee() { return 0; }
+  function distKm() {
+    if (!pin) return 0;
+    return kmBetween({ lat: REST.lat, lon: REST.lon }, pin);
+  }
+  function fee() {
+    if (!pin) return 0;
+    return Math.max(DEL.min, Math.round(distKm() * DEL.perKm));
+  }
   function total() { return subtotal() + fee(); }
   function norm(s) { return String(s || "").replace(/[\u064B-\u0652\u0670]/g, "").replace(/\s+/g, " ").trim(); }
 
@@ -620,6 +627,7 @@
     var p3 = document.getElementById("pane3"); if (p3) p3.hidden = n !== 3;
     document.getElementById("orderOk").hidden = true;
     document.getElementById("cartTitle").textContent = n === 1 ? "السلة" : "بيانات الطلب";
+    if (n === 2) initCoMap();
     Array.prototype.forEach.call(document.querySelectorAll("#steps li"), function (li) {
       var s = Number(li.dataset.step);
       if (s === n) li.setAttribute("aria-current", "step");
@@ -698,10 +706,14 @@
     var el = document.getElementById("bill");
     if (!el) return;
     var sub = subtotal(), f = fee();
+    var d = distKm();
     el.innerHTML =
       '<div class="bill-row"><span>الطلبات</span><b>' + money(sub) + ' ج.م</b></div>' +
-      '<div class="bill-row"><span>الدفع</span><b>عند الاستلام</b></div>' +
-      '<div class="bill-row bill-total"><span>الإجمالي</span><b>' + money(sub + f) + ' ج.م</b></div>';
+      (pin
+        ? '<div class="bill-row"><span>التوصيل — ' + (d < 1 ? Math.round(d * 1000) + ' متر' : d.toFixed(1) + ' كم') + ' × ' + DEL.perKm + ' ج</span><b>' + money(f) + ' ج.م</b></div>'
+        : '<div class="bill-row"><span>التوصيل</span><b>حدد موقعك على الخريطة</b></div>') +
+      '<div class="bill-row bill-total"><span>الإجمالي</span><b>' + money(sub + f) + ' ج.م</b></div>' +
+      '<p class="bill-note">' + (pin ? 'المسافة بخط مستقيم من موقعك للمطعم، وأقل رسوم توصيل ' + DEL.min + ' ج.م. ' : '') + 'الدفع عند الاستلام.</p>';
   }
 
   /* ---------- drawers ---------- */
@@ -741,10 +753,11 @@
   function phoneOk(v) { return /^01[0125]\d{8}$/.test(String(v || "").replace(/[^\d]/g, "")); }
   function refreshSend() {
     if (!sendBtn) return;
-    var ok = rows().length > 0 && phoneOk(phoneIn.value);
+    var ok = rows().length > 0 && phoneOk(phoneIn.value) && !!pin;
     sendBtn.disabled = !ok;
     if (hint) {
       hint.textContent = !rows().length ? "اختار صنف الأول." :
+        !pin ? "حدد موقعك على الخريطة عشان نحسب التوصيل." :
         !phoneOk(phoneIn.value) ? "اكتب رقم موبايل صحيح (١١ رقم)." : "";
     }
   }
@@ -777,7 +790,7 @@
   }
 
   if (sendBtn) sendBtn.addEventListener("click", function () {
-    if (!rows().length || !phoneOk(phoneIn.value)) { refreshSend(); return; }
+    if (!rows().length || !phoneOk(phoneIn.value) || !pin) { refreshSend(); return; }
     var lines = rows().map(function (r) { return { id: r.id, n: r.n, p: r.p, q: r.q }; });
     var _no = orderNo();
     var order = {
@@ -786,15 +799,17 @@
       when: new Date().toLocaleString("ar-EG", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }),
       lines: lines,
       sub: subtotal(),
-      fee: 0,
-      total: subtotal(),
+      dist: Math.round(distKm() * 100) / 100,
+      fee: fee(),
+      total: subtotal() + fee(),
       mode: "delivery",
       zone: "",
       name: String(nameIn.value || "").trim().slice(0, 60),
       phone: String(phoneIn.value || "").replace(/[^\d]/g, ""),
       addr: "",
+      mapsLink: mapsLinkVal,
       note: String(noteIn.value || "").trim().slice(0, 200),
-      pin: null
+      pin: pin ? { lat: pin.lat, lon: pin.lon } : null
     };
     if (API) {
       fetch(API + "/api/order", {
@@ -803,16 +818,13 @@
         body: JSON.stringify(order)
       }).catch(function () {});
     }
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildOrderText(order));
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
     document.getElementById("orderNo").textContent = order.no;
-    document.getElementById("orderWa").href = url;
     document.getElementById("orderOk").hidden = false;
     var p3b = document.getElementById("pane3"); if (p3b) p3b.hidden = true;
     document.getElementById("steps").hidden = true;
     document.getElementById("cartTitle").textContent = "تم تجهيز الطلب";
     cart = {}; save(); paintCart();
-    window.open(url, "_blank", "noopener");
   });
 
   var okClose = document.getElementById("orderOkClose");
@@ -875,6 +887,82 @@
     document.getElementById("pinState").textContent = "تم تحديد الموقع ✓ (" + pin.lat.toFixed(5) + ", " + pin.lon.toFixed(5) + ")";
     document.getElementById("pinView").close();
   });
+
+  /* ---------- خريطة العميل ---------- */
+  var coMap = null, coMarker = null, coIcon = null, mapsLinkVal = "";
+
+  function kmBetween(a, b) {
+    var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLon = (b.lon - a.lon) * Math.PI / 180;
+    var la1 = a.lat * Math.PI / 180, la2 = b.lat * Math.PI / 180;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function locStateTxt(lat, lon) {
+    var st = document.getElementById("locState");
+    if (!st) return;
+    var d = kmBetween({ lat: REST.lat, lon: REST.lon }, { lat: lat, lon: lon });
+    st.textContent = "تم تحديد موقعك ✓ يبعد " + (d < 1 ? Math.round(d * 1000) + " متر" : d.toFixed(1) + " كم") + " عن المطعم";
+    st.classList.add("ok");
+  }
+  function setCoPin(lat, lon) {
+    pin = { lat: lat, lon: lon };
+    locStateTxt(lat, lon);
+    paintBill(); refreshSend();
+    if (!coMap || !window.L) return;
+    if (!coIcon) coIcon = window.L.divIcon({ className: "pin-dot", html: "", iconSize: [18, 18] });
+    if (coMarker) coMarker.setLatLng([lat, lon]);
+    else {
+      coMarker = window.L.marker([lat, lon], { icon: coIcon, draggable: true }).addTo(coMap);
+      coMarker.on("dragend", function () {
+        var p = coMarker.getLatLng();
+        pin = { lat: p.lat, lon: p.lng };
+        locStateTxt(p.lat, p.lng);
+        paintBill(); refreshSend();
+      });
+    }
+    coMap.setView([lat, lon], Math.max(coMap.getZoom(), 15));
+  }
+  function initCoMap() {
+    if (coMap || !window.L) return;
+    var el = document.getElementById("coMap");
+    if (!el) return;
+    coMap = window.L.map(el, { center: [REST.lat, REST.lon], zoom: 14 });
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    }).addTo(coMap);
+    window.L.marker([REST.lat, REST.lon]).addTo(coMap).bindTooltip("مطعم حسنين", { permanent: false });
+    coMap.on("click", function (e) { setCoPin(e.latlng.lat, e.latlng.lng); });
+    if (pin) setCoPin(pin.lat, pin.lon);
+    setTimeout(function () { coMap.invalidateSize(); }, 150);
+  }
+  function parseMapsLink(v) {
+    var t = String(v || "");
+    var m = t.match(/@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/) ||
+            t.match(/[?&](?:q|ll|destination|center|query)=(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/) ||
+            t.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/);
+    if (!m) return null;
+    var lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    return { lat: lat, lon: lon };
+  }
+  (function () {
+    var my = document.getElementById("myLoc");
+    if (my) my.addEventListener("click", function () {
+      if (!navigator.geolocation) { toast("جهازك مش بيدعم تحديد الموقع"); return; }
+      my.disabled = true;
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        my.disabled = false;
+        setCoPin(pos.coords.latitude, pos.coords.longitude);
+      }, function () { my.disabled = false; toast("مش قادرين ناخد موقعك — دوس على الخريطة أو الصق رابط."); }, { enableHighAccuracy: true, timeout: 9000 });
+    });
+    var lk = document.getElementById("mapsLink");
+    if (lk) lk.addEventListener("change", function () {
+      mapsLinkVal = String(lk.value || "").trim();
+      var p = parseMapsLink(mapsLinkVal);
+      if (p) { setCoPin(p.lat, p.lon); toast("اتقرأ الموقع من الرابط ✓"); }
+      else if (mapsLinkVal) toast("الرابط مش مفهوم — دوس على الخريطة");
+    });
+  })();
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (ev) {
@@ -973,6 +1061,7 @@
   /* ---------- المنيو الحيّ (لو صاحب المطعم عدّل حاجة من لوحة التحكم) ---------- */
   var CFG = window.HSN_CONFIG || {};
   var API = String(CFG.api || "").replace(/\/+$/, "");
+  var DEL = { perKm: 10, min: 15 };
   var shopNote = "";
   var shopClosed = false;
 
@@ -995,6 +1084,10 @@
     Object.keys(cart).forEach(function (k) { if (!ids[k]) delete cart[k]; });
     save();
     if (zone && !ZONES.some(function (z) { return z.id === zone.id; })) zone = null;
+    if (d.settings) {
+      DEL.perKm = Number(d.settings.deliveryPerKm) || 10;
+      DEL.min = Number(d.settings.deliveryMin) || 15;
+    }
     shopNote = (d.settings && d.settings.note) || "";
     shopClosed = !!(d.settings && d.settings.closed);
   }

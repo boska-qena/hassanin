@@ -144,7 +144,10 @@
       '<div class="card"><h3>إعدادات الطلب</h3><div class="row">' +
       '<div><label>أقل قيمة طلب (ج.م)</label><input type="number" min="0" value="' + (s.minOrder || 0) + '" data-sf="minOrder"></div>' +
       '<div><label>المطعم مقفول مؤقتاً؟</label><select data-sf="closed"><option value="0"' + (!s.closed ? " selected" : "") + '>مفتوح</option><option value="1"' + (s.closed ? " selected" : "") + '>مقفول</option></select></div></div>' +
-      '<div style="margin-top:10px"><label>رسالة للعملاء فوق المنيو (اختياري)</label><input value="' + esc(s.note || "") + '" data-sf="note" placeholder="مثال: التوصيل متاح من ١ ظهراً"></div></div>';
+      '<div style="margin-top:10px"><label>رسالة للعملاء فوق المنيو (اختياري)</label><input value="' + esc(s.note || "") + '" data-sf="note" placeholder="مثال: التوصيل متاح من ١ ظهراً"></div></div>' +
+      '<div class="card"><h3>حساب التوصيل</h3><p class="hint">التوصيل بيتحسب بالمسافة على الخريطة: سعر الكيلو × المسافة، وأقل حاجة الرسوم اللي تحت.</p><div class="row">' +
+      '<div><label>سعر الكيلو (ج.م)</label><input type="number" min="0" step="1" value="' + (s.deliveryPerKm != null ? s.deliveryPerKm : 10) + '" data-sf="deliveryPerKm"></div>' +
+      '<div><label>أقل رسوم توصيل (ج.م)</label><input type="number" min="0" step="1" value="' + (s.deliveryMin != null ? s.deliveryMin : 15) + '" data-sf="deliveryMin"></div></div></div>';
   }
 
   /* ---------- تبويب النسخة الاحتياطية ---------- */
@@ -193,6 +196,7 @@
     if (t.dataset.sf) {
       M.settings = M.settings || {};
       if (t.dataset.sf === "minOrder") M.settings.minOrder = Math.max(0, parseInt(t.value || "0", 10) || 0);
+      else if (t.dataset.sf === "deliveryPerKm" || t.dataset.sf === "deliveryMin") M.settings[t.dataset.sf] = Math.max(0, parseInt(t.value || "0", 10) || 0);
       else if (t.dataset.sf === "closed") M.settings.closed = t.value === "1";
       else M.settings[t.dataset.sf] = t.value;
       mark(); return;

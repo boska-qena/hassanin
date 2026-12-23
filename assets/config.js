@@ -1914,7 +1914,9 @@ window.HSN_CONFIG = {
   "minOrder": 0,
   "closed": false,
   "note": "",
-  "accept": true
+  "accept": true,
+  "deliveryPerKm": 10,
+  "deliveryMin": 15
  }
 }
 };
