@@ -1,11 +1,11 @@
 /* حسنين — service worker: تخزين هيكل الموقع والصور عشان يفتح بسرعة وبدون نت. */
-var V = "hassanin-v1";
+var V = "hassanin-v2";
 var SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "assets/app.css?v=1",
-  "assets/app.js?v=1",
+  "assets/app.css?v=2",
+  "assets/app.js?v=2",
   "brand/hassanin-logo.svg",
   "icons/icon-192.png",
   "icons/icon-512.png"
