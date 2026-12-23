@@ -967,8 +967,19 @@
     setTimeout(function () { coMap.invalidateSize(); }, 150);
     setTimeout(function () { coMap.invalidateSize(); }, 600);
   }
+  var MAPS_HOSTS = ["maps.google.com","www.google.com","google.com","maps.google.com.eg","www.google.com.eg","goo.gl","maps.app.goo.gl","google.com.eg"];
+  function mapsUrlOk(u) {
+    var x;
+    try { x = new URL(String(u || "")); } catch (e) { return false; }
+    if (x.protocol !== "https:" && x.protocol !== "http:") return false;
+    var h = x.hostname.toLowerCase();
+    if (MAPS_HOSTS.indexOf(h) > -1) return true;
+    if (/\.google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) && h.split(".")[0] === "maps") return true;
+    return false;
+  }
   function parseMapsLink(v) {
     var t = String(v || "");
+    if (!mapsUrlOk(t)) return null;
     var m = t.match(/@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/) ||
             t.match(/[?&](?:q|ll|destination|center|query)=(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/) ||
             t.match(/!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/);
@@ -989,7 +1000,9 @@
     });
     var lk = document.getElementById("mapsLink");
     if (lk) lk.addEventListener("change", function () {
-      mapsLinkVal = String(lk.value || "").trim();
+      var raw = String(lk.value || "").trim();
+      if (raw && !mapsUrlOk(raw)) { mapsLinkVal = ""; toast("اللينك لازم يكون لينك خرائط جوجل — دوس على الخريطة أو الصق لينك من خرائط جوجل"); return; }
+      mapsLinkVal = raw;
       var p = parseMapsLink(mapsLinkVal);
       if (p) { setCoPin(p.lat, p.lon); toast("اتقرأ الموقع من الرابط ✓"); }
       else if (mapsLinkVal) toast("الرابط مش مفهوم — دوس على الخريطة");

@@ -22,6 +22,16 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function safeMaps(u) {
+    var s = String(u || "");
+    try {
+      var x = new URL(s);
+      if (x.protocol !== "https:" && x.protocol !== "http:") return "";
+      var h = x.hostname.toLowerCase();
+      if (/(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) || h === "goo.gl" || h === "maps.app.goo.gl") return esc(s);
+    } catch (e) {}
+    return "";
+  }
   function toast(m) {
     var t = $("toastMsg"); if (!t) return;
     t.textContent = m; t.classList.add("on");
@@ -172,7 +182,7 @@
     if (!pickup && o.dist) meta.push("يبعد " + (o.dist < 1 ? Math.round(o.dist * 1000) + " متر" : o.dist.toFixed(1) + " كم") + (o.fee ? " · توصيل " + o.fee + " ج" : ""));
     if (!pickup && o.addr) meta.push(esc(o.addr));
     if (!pickup && o.pin) meta.push('<a href="https://maps.google.com/?q=' + o.pin.lat + "," + o.pin.lon + '" target="_blank" rel="noopener">📍 الموقع على الخريطة</a>');
-    else if (!pickup && o.mapsLink) meta.push('<a href="' + esc(o.mapsLink) + '" target="_blank" rel="noopener">📍 رابط الموقع</a>');
+    else if (!pickup && safeMaps(o.mapsLink)) meta.push('<a href="' + safeMaps(o.mapsLink) + '" target="_blank" rel="noopener">📍 رابط الموقع</a>');
     var lines = (o.lines || []).map(function (l) {
       return "<div><span>" + esc(l.n) + ' <span class="q">× ' + l.q + "</span></span><span>" + (l.p * l.q) + "</span></div>";
     }).join("");

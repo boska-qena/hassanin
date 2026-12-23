@@ -273,11 +273,17 @@
     if (!f || !pickTarget) return;
     var it = M.items.filter(function (x) { return x.id === pickTarget; })[0];
     if (!it) return;
+    if (!/^image\/(jpeg|png|webp|gif|bmp|avif|heic|heif)$/i.test(String(f.type || ""))) { toast("الملف لازم يكون صورة (JPG أو PNG أو WEBP)"); return; }
+    if (f.size > 6 * 1024 * 1024) { toast("الصورة كبيرة — أقصى حجم ٦ ميجا"); return; }
     var fr = new FileReader();
+    fr.onerror = function () { toast("مش قادرين نقرا الصورة — جرّب صورة تانية"); };
     fr.onload = function () {
       var im = new Image();
+      im.onerror = function () { toast("الملف مش صورة سليمة"); };
       im.onload = function () {
-        var max = 520, w = im.width, h = im.height, k = Math.min(1, max / Math.max(w, h));
+        var max = 520, w = im.width, h = im.height;
+        if (!w || !h) { toast("الملف مش صورة سليمة"); return; }
+        var k = Math.min(1, max / Math.max(w, h));
         var cv = document.createElement("canvas");
         cv.width = Math.round(w * k); cv.height = Math.round(h * k);
         cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
@@ -300,8 +306,21 @@
     fr.onload = function () {
       try {
         var d = JSON.parse(fr.result);
-        if (!d.items || !d.cats) throw new Error("bad");
-        M = d; mark(); render(); toast("النسخة اتحمّلت — اضغط حفظ");
+        if (!d || !Array.isArray(d.items) || !Array.isArray(d.cats)) throw new Error("bad");
+        if (d.items.length > 600 || d.cats.length > 60) throw new Error("big");
+        d.items = d.items.filter(function (x) {
+          return x && typeof x.id === "string" && typeof x.n === "string" && isFinite(Number(x.p));
+        }).slice(0, 600).map(function (x) {
+          return {
+            id: String(x.id).slice(0, 40), c: String(x.c || "").slice(0, 40),
+            n: String(x.n).slice(0, 120), p: Math.max(0, Math.round(Number(x.p) || 0)),
+            img: typeof x.img === "string" ? x.img.slice(0, 500000) : "sand-f",
+            on: x.on !== false
+          };
+        });
+        if (!d.items.length) throw new Error("bad");
+        M = { v: d.v || 1, restaurant: d.restaurant || (CFG.seed && CFG.seed.restaurant) || {}, cats: d.cats.slice(0, 60), items: d.items };
+        mark(); render(); toast("النسخة اتحمّلت — اضغط حفظ");
       } catch (err) { toast("الملف مش نسخة منيو صالحة"); }
     };
     fr.readAsText(f);
