@@ -40,7 +40,7 @@ h1,h2,h3,h4,p{margin:0}
 .tb-top{display:flex;align-items:center;gap:10px;padding:9px 14px 6px;max-width:760px;margin:0 auto}
 .tb-brand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .tb-brand img{border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.tb-brand-txt{display:none}
+.tb-brand-txt{display:block}
 .tb-brand-txt b{display:block;font-size:14px;line-height:1.2}
 .tb-brand-txt small{display:block;font-size:9px;letter-spacing:.14em;color:#D8C3AE}
 .tb-loc{
