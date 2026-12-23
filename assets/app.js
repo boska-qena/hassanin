@@ -811,20 +811,37 @@
       note: String(noteIn.value || "").trim().slice(0, 200),
       pin: pin ? { lat: pin.lat, lon: pin.lon } : null
     };
-    if (API) {
-      fetch(API + "/api/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(order)
-      }).catch(function () {});
+    function showDone(code) {
+      try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+      document.getElementById("orderNo").textContent = code || order.no;
+      document.getElementById("orderOk").hidden = false;
+      var p3b = document.getElementById("pane3"); if (p3b) p3b.hidden = true;
+      document.getElementById("steps").hidden = true;
+      document.getElementById("cartTitle").textContent = "تم تجهيز الطلب";
+      cart = {}; save(); paintCart();
     }
-    try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
-    document.getElementById("orderNo").textContent = order.no;
-    document.getElementById("orderOk").hidden = false;
-    var p3b = document.getElementById("pane3"); if (p3b) p3b.hidden = true;
-    document.getElementById("steps").hidden = true;
-    document.getElementById("cartTitle").textContent = "تم تجهيز الطلب";
-    cart = {}; save(); paintCart();
+    function showFail(msg) {
+      toast(msg || "الطلب ما وصلش للمطعم — جرّب تاني");
+      refreshSend();
+    }
+    if (!API) { showDone(order.no); return; }
+    sendBtn.disabled = true;
+    sendBtn.textContent = "بنبعت الطلب…";
+    fetch(API + "/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    }).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) showDone(d.code);
+        else showFail(d && d.error);
+      })
+      .catch(function () { showFail("مفيش اتصال — الطلب ما اتبعتش، جرّب تاني"); })
+      .then(function () {
+        sendBtn.textContent = "أرسل الطلب";
+        sendBtn.disabled = false;
+        refreshSend();
+      });
   });
 
   var okClose = document.getElementById("orderOkClose");
