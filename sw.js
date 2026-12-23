@@ -1,5 +1,5 @@
 /* حسنين — service worker: تخزين هيكل الموقع والصور عشان يفتح بسرعة وبدون نت. */
-var V = "hassanin-v6";
+var V = "hassanin-v7";
 var SHELL = [
   "./",
   "index.html",
@@ -25,7 +25,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf("/cashier/") > -1 || url.pathname.indexOf("/manager/") > -1 || url.pathname.indexOf("/api/") > -1) return;
+  if (url.pathname.indexOf("cashier") > -1 || url.pathname.indexOf("manager") > -1 || url.pathname.indexOf("/api/") > -1 || url.pathname.indexOf("config.js") > -1) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(function (r) {
       var copy = r.clone();
