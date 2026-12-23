@@ -339,7 +339,12 @@
   function findItem(id) {
     return ITEMS.filter(function (x) { return x.id === id; })[0] || null;
   }
-  function photoOf(item) { return item && item.img ? "assets/images/menu/" + item.img + ".webp" : ""; }
+  function photoOf(item) {
+    var s = item && item.img ? String(item.img) : "";
+    if (!s) return "";
+    if (s.indexOf("data:") === 0 || s.indexOf("http") === 0) return s;
+    return "assets/images/menu/" + s + ".webp";
+  }
   function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
   function rows() {
     return Object.keys(cart).map(function (k) { return cart[k]; }).filter(function (r) { return r && r.q > 0; });
@@ -758,6 +763,13 @@
       note: String(noteIn.value || "").trim().slice(0, 200),
       pin: pin
     };
+    if (API) {
+      fetch(API + "/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      }).catch(function () {});
+    }
     var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildOrderText(order));
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
     document.getElementById("orderNo").textContent = order.no;
@@ -926,6 +938,85 @@
   var wa = document.getElementById("waMenu");
   if (wa) wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("عايز منيو حسنين");
 
+  /* ---------- المنيو الحيّ (لو صاحب المطعم عدّل حاجة من لوحة التحكم) ---------- */
+  var CFG = window.HSN_CONFIG || {};
+  var API = String(CFG.api || "").replace(/\/+$/, "");
+  var shopNote = "";
+  var shopClosed = false;
+
+  function applyMenu(d) {
+    if (!d || !d.items || !d.cats || !d.items.length) return;
+    var onCats = d.cats.filter(function (c) { return c.on !== false; });
+    var ok = {};
+    onCats.forEach(function (c) { ok[c.id] = 1; });
+    var newItems = d.items.filter(function (i) { return i.on !== false && ok[i.c]; })
+      .map(function (i) { return { id: i.id, c: i.c, n: i.n, p: i.p, img: i.img }; });
+    if (!newItems.length) return;
+    CATS = onCats.map(function (c) { return { id: c.id, label: c.label }; });
+    ITEMS = newItems;
+    if (d.zones && d.zones.length) {
+      var zs = d.zones.filter(function (z) { return z.on !== false; });
+      if (zs.length) ZONES = zs.map(function (z) { return { id: z.id, name: z.name, fee: z.fee, ph: 1 }; });
+    }
+    var ids = {};
+    ITEMS.forEach(function (i) { ids[i.id] = 1; });
+    Object.keys(cart).forEach(function (k) { if (!ids[k]) delete cart[k]; });
+    save();
+    if (zone && !ZONES.some(function (z) { return z.id === zone.id; })) zone = null;
+    shopNote = (d.settings && d.settings.note) || "";
+    shopClosed = !!(d.settings && d.settings.closed);
+  }
+
+  function syncMenu() {
+    if (!API) return;
+    fetch(API + "/api/menu", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.items || !d.items.length) return;
+        applyMenu(d);
+        paintZones(); paintCart(); route(); afterRender();
+        if (shopClosed) toast("المطعم مقفول مؤقتاً — الطلبات هتتراجع مع المطعم");
+      })
+      .catch(function () {});
+  }
+
+  function afterRender() {
+    var v = document.getElementById("view");
+    if (v && shopNote) {
+      var old = v.querySelector(".shop-note");
+      if (old) old.remove();
+      var p = document.createElement("p");
+      p.className = "shop-note";
+      p.style.cssText = "margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f0dfb8;font-size:13.5px;line-height:1.6";
+      p.textContent = shopNote;
+      v.insertBefore(p, v.firstChild);
+    }
+    if (API && (location.hash || "").indexOf("track") > -1) {
+      var last = null;
+      try { last = JSON.parse(localStorage.getItem(ORDER_KEY) || "null"); } catch (e) { last = null; }
+      var card = document.querySelector(".track-card");
+      if (last && last.no && card && !card.querySelector(".live-st")) {
+        var el = document.createElement("p");
+        el.className = "live-st";
+        el.style.cssText = "margin:10px 0 0;font-size:13px;font-weight:600;color:#1f6f4a";
+        el.textContent = "بنحدّث حالة الطلب…";
+        card.appendChild(el);
+        fetch(API + "/api/track?code=" + encodeURIComponent(last.no))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.found) {
+              el.style.color = "#b26a00";
+              el.textContent = "الطلب لسه ما وصلش للمطعم — كلّم المطعم على التليفون.";
+              return;
+            }
+            var map = { new: "المطعم استلم طلبك", cooking: "طلبك بيتحضر", ready: "طلبك جاهز", done: "تم التسليم", cancel: "الطلب اتلغى" };
+            el.textContent = "حالة الطلب دلوقتي: " + (map[d.status] || d.status);
+          })
+          .catch(function () { el.remove(); });
+      }
+    }
+  }
+
   /* ---------- boot ---------- */
   function syncTopbarHeight() {
     if (topbar) document.documentElement.style.setProperty("--tb-h", topbar.offsetHeight + "px");
@@ -934,6 +1025,8 @@
   window.addEventListener("resize", syncTopbarHeight);
   paintZones();
   paintCart();
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { route(); afterRender(); });
   route();
+  afterRender();
+  syncMenu();
 })();

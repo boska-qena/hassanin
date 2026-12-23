@@ -1,11 +1,11 @@
 /* حسنين — service worker: تخزين هيكل الموقع والصور عشان يفتح بسرعة وبدون نت. */
-var V = "hassanin-v5";
+var V = "hassanin-v6";
 var SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "assets/app.css?v=3",
-  "assets/app.js?v=3",
+  "assets/app.css?v=6",
+  "assets/app.js?v=6",
   "brand/hassanin-logo.svg",
   "icons/icon-192.png",
   "icons/icon-512.png"
@@ -25,6 +25,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.indexOf("/cashier/") > -1 || url.pathname.indexOf("/manager/") > -1 || url.pathname.indexOf("/api/") > -1) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(function (r) {
       var copy = r.clone();

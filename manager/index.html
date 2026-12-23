@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة صاحب المطعم — حسنين</title>
+<link rel="icon" href="../brand/hassanin-logo.svg">
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--ink:#241f1a;--mut:#7b6f63;--line:#e6dccb;--acc:#c8552b;--ok:#1f6f4a;--dark:#241f1a;--warn:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.top{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.top b{font-size:16px}
+.sp{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 13px;font:inherit;font-size:13.5px;cursor:pointer;background:#3a332c;color:#fff}
+.btn.acc{background:var(--acc)}
+.btn.ok{background:var(--ok)}
+.btn.gh{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.btn.sm{padding:6px 9px;font-size:12.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
+.tab{background:#efe7d9;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;cursor:pointer}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.wrap{padding:12px 14px 80px;max-width:1080px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:15px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px}
+input,select,textarea{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+input[type=number]{text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1;min-width:110px}
+.f-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.f-item:last-child{border-bottom:0}
+.thumb{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#efe7d9;cursor:pointer;flex:0 0 auto;border:1px solid var(--line)}
+.f-name{flex:2;min-width:130px}
+.f-price{flex:0 0 82px}
+.f-name input,.f-price input{font-size:13.5px;padding:7px 8px}
+.chipset{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.off{opacity:.5}
+.dirty{background:var(--acc)!important;box-shadow:0 0 0 3px rgba(200,85,43,.25)}
+.hint{font-size:12.5px;color:var(--mut);line-height:1.7}
+.gate{position:fixed;inset:0;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.gate-box{background:#2e2823;border-radius:16px;padding:22px;max-width:340px;width:100%;text-align:center}
+.gate-box input{background:#1c1815;border-color:#4a423a;color:#fff;font-size:20px;text-align:center;letter-spacing:6px}
+.gate-box button{width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-size:15px;font-weight:700}
+.gate-err{color:#ff9b8a;font-size:12.5px;min-height:18px;margin-top:8px}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:60}
+.toast span{background:#241f1a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.25s}
+.toast span.on{opacity:1}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;font-size:12px;text-align:center}
+.stat b{display:block;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>لوحة صاحب المطعم</b><span style="font-size:12px;opacity:.7">حسنين — تعديل المنيو والأسعار</span>
+  <div class="sp"></div>
+  <div class="stat">أصناف<b id="stItems">0</b></div>
+  <div class="stat">أقسام<b id="stCats">0</b></div>
+  <button class="btn gh" id="viewBtn" type="button">شوف الموقع</button>
+  <button class="btn acc" id="saveBtn" type="button">حفظ التعديلات</button>
+  <button class="btn gh" id="logoutBtn" type="button">خروج</button>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-tab="items" type="button">الأصناف والأسعار</button>
+  <button class="tab" data-tab="cats" type="button">الأقسام</button>
+  <button class="tab" data-tab="zones" type="button">مناطق التوصيل</button>
+  <button class="tab" data-tab="info" type="button">بيانات المطعم</button>
+  <button class="tab" data-tab="backup" type="button">نسخة احتياطية</button>
+</div>
+<div class="wrap" id="wrap"></div>
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <h2>لوحة صاحب المطعم</h2>
+    <p style="font-size:13px;opacity:.75">اكتب رقم سر المدير.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+    <button id="pinBtn" type="button">دخول</button>
+    <div class="gate-err" id="pinErr"></div>
+  </div>
+</div>
+<div class="toast"><span id="toastMsg"></span></div>
+<input type="file" id="filePick" accept="image/*" hidden>
+<script src="../assets/config.js"></script>
+<script src="../assets/manager.js"></script>
+</body>
+</html>
