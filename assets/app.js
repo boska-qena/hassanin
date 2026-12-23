@@ -51,7 +51,8 @@
     weightF: "weight-f", weightM: "weight-m",
     grillQ: "grill-q", grillH: "grill-h", grillW: "grill-w",
     mealF: "meal-f", mealM: "meal-m", diet: "diet", kids: "kids",
-    fattaF: "fatta-f", fattaM: "fatta-m"
+    fattaF: "fatta-f", fattaM: "fatta-m",
+    pizza: "pizza", manakish: "manakish"
   };
 
   function it(id, c, n, p, img) { return { id: id, c: c, n: n, p: p, img: img }; }
@@ -234,46 +235,46 @@
     it("gr6", "grill", "نص بدون اضافات", 200, IMG.grillH),
     it("gr7", "grill", "فرخة بدون اضافات", 380, IMG.grillW),
     /* pizza */
-    it("pz1", "pizza", "بيتزا شاورما فراخ — وسط", 155, IMG.arabiM),
-    it("pz2", "pizza", "بيتزا شاورما فراخ — كبير", 200, IMG.arabiM),
-    it("pz3", "pizza", "بيتزا شاورما ميكس — وسط", 165, IMG.arabiM),
-    it("pz4", "pizza", "بيتزا شاورما ميكس — كبير", 210, IMG.arabiM),
-    it("pz5", "pizza", "بيتزا شاورما لحمة — وسط", 175, IMG.arabiM),
-    it("pz6", "pizza", "بيتزا شاورما لحمة — كبير", 220, IMG.arabiM),
-    it("pz7", "pizza", "بيتزا كريسبي — وسط", 160, IMG.arabiM),
-    it("pz8", "pizza", "بيتزا كريسبي — كبير", 210, IMG.arabiM),
-    it("pz9", "pizza", "بيتزا زنجر — وسط", 162, IMG.arabiM),
-    it("pz10", "pizza", "بيتزا زنجر — كبير", 212, IMG.arabiM),
-    it("pz11", "pizza", "بيتزا شيش طاووق — وسط", 160, IMG.arabiM),
-    it("pz12", "pizza", "بيتزا شيش طاووق — كبير", 210, IMG.arabiM),
-    it("pz13", "pizza", "بيتزا سجق — وسط", 150, IMG.arabiM),
-    it("pz14", "pizza", "بيتزا سجق — كبير", 199, IMG.arabiM),
-    it("pz15", "pizza", "بيتزا مارجريتا — وسط", 150, IMG.arabiM),
-    it("pz16", "pizza", "بيتزا مارجريتا — كبير", 199, IMG.arabiM),
-    it("pz17", "pizza", "بيتزا ميكس جبن — وسط", 150, IMG.arabiM),
-    it("pz18", "pizza", "بيتزا ميكس جبن — كبير", 199, IMG.arabiM),
-    it("pz19", "pizza", "بيتزا الفصول الأربعة — وسط", 150, IMG.arabiM),
-    it("pz20", "pizza", "بيتزا الفصول الأربعة — كبير", 199, IMG.arabiM),
-    it("pz21", "pizza", "بيتزا تونة — وسط", 150, IMG.arabiM),
-    it("pz22", "pizza", "بيتزا تونة — كبير", 199, IMG.arabiM),
-    it("pz23", "pizza", "بيتزا نوتيلا — وسط", 105, IMG.arabiM),
-    it("pz24", "pizza", "بيتزا نوتيلا — كبير", 145, IMG.arabiM),
+    it("pz1", "pizza", "بيتزا شاورما فراخ — وسط", 155, IMG.pizza),
+    it("pz2", "pizza", "بيتزا شاورما فراخ — كبير", 200, IMG.pizza),
+    it("pz3", "pizza", "بيتزا شاورما ميكس — وسط", 165, IMG.pizza),
+    it("pz4", "pizza", "بيتزا شاورما ميكس — كبير", 210, IMG.pizza),
+    it("pz5", "pizza", "بيتزا شاورما لحمة — وسط", 175, IMG.pizza),
+    it("pz6", "pizza", "بيتزا شاورما لحمة — كبير", 220, IMG.pizza),
+    it("pz7", "pizza", "بيتزا كريسبي — وسط", 160, IMG.pizza),
+    it("pz8", "pizza", "بيتزا كريسبي — كبير", 210, IMG.pizza),
+    it("pz9", "pizza", "بيتزا زنجر — وسط", 162, IMG.pizza),
+    it("pz10", "pizza", "بيتزا زنجر — كبير", 212, IMG.pizza),
+    it("pz11", "pizza", "بيتزا شيش طاووق — وسط", 160, IMG.pizza),
+    it("pz12", "pizza", "بيتزا شيش طاووق — كبير", 210, IMG.pizza),
+    it("pz13", "pizza", "بيتزا سجق — وسط", 150, IMG.pizza),
+    it("pz14", "pizza", "بيتزا سجق — كبير", 199, IMG.pizza),
+    it("pz15", "pizza", "بيتزا مارجريتا — وسط", 150, IMG.pizza),
+    it("pz16", "pizza", "بيتزا مارجريتا — كبير", 199, IMG.pizza),
+    it("pz17", "pizza", "بيتزا ميكس جبن — وسط", 150, IMG.pizza),
+    it("pz18", "pizza", "بيتزا ميكس جبن — كبير", 199, IMG.pizza),
+    it("pz19", "pizza", "بيتزا الفصول الأربعة — وسط", 150, IMG.pizza),
+    it("pz20", "pizza", "بيتزا الفصول الأربعة — كبير", 199, IMG.pizza),
+    it("pz21", "pizza", "بيتزا تونة — وسط", 150, IMG.pizza),
+    it("pz22", "pizza", "بيتزا تونة — كبير", 199, IMG.pizza),
+    it("pz23", "pizza", "بيتزا نوتيلا — وسط", 105, IMG.pizza),
+    it("pz24", "pizza", "بيتزا نوتيلا — كبير", 145, IMG.pizza),
     /* manakish */
-    it("mn1", "manakish", "منقوشة شاورما فراخ", 60, IMG.arabiF),
-    it("mn2", "manakish", "منقوشة شاورما ميكس", 65, IMG.arabiF),
-    it("mn3", "manakish", "منقوشة شاورما لحمة", 70, IMG.arabiF),
-    it("mn4", "manakish", "منقوشة شيش طاووق", 55, IMG.arabiF),
-    it("mn5", "manakish", "منقوشة سجق", 55, IMG.arabiF),
-    it("mn6", "manakish", "منقوشة جبنة كيري", 50, IMG.arabiF),
-    it("mn7", "manakish", "منقوشة سجق بالباكيري", 60, IMG.arabiF),
-    it("mn8", "manakish", "منقوشة ميكس جبن", 50, IMG.arabiF),
-    it("mn9", "manakish", "منقوشة موتزريلا", 40, IMG.arabiF),
-    it("mn10", "manakish", "منقوشة بطاطس", 45, IMG.arabiF),
-    it("mn11", "manakish", "منقوشة زعتر", 30, IMG.arabiF),
-    it("mn12", "manakish", "منقوشة زعتر بالعسل", 40, IMG.arabiF),
-    it("mn13", "manakish", "منقوشة نوتيلا", 40, IMG.arabiF),
-    it("mn14", "manakish", "منقوشة نوتيلا بالموز", 45, IMG.arabiF),
-    it("mn15", "manakish", "منقوشة عيش بالجبنة", 50, IMG.arabiF),
+    it("mn1", "manakish", "منقوشة شاورما فراخ", 60, IMG.manakish),
+    it("mn2", "manakish", "منقوشة شاورما ميكس", 65, IMG.manakish),
+    it("mn3", "manakish", "منقوشة شاورما لحمة", 70, IMG.manakish),
+    it("mn4", "manakish", "منقوشة شيش طاووق", 55, IMG.manakish),
+    it("mn5", "manakish", "منقوشة سجق", 55, IMG.manakish),
+    it("mn6", "manakish", "منقوشة جبنة كيري", 50, IMG.manakish),
+    it("mn7", "manakish", "منقوشة سجق بالباكيري", 60, IMG.manakish),
+    it("mn8", "manakish", "منقوشة ميكس جبن", 50, IMG.manakish),
+    it("mn9", "manakish", "منقوشة موتزريلا", 40, IMG.manakish),
+    it("mn10", "manakish", "منقوشة بطاطس", 45, IMG.manakish),
+    it("mn11", "manakish", "منقوشة زعتر", 30, IMG.manakish),
+    it("mn12", "manakish", "منقوشة زعتر بالعسل", 40, IMG.manakish),
+    it("mn13", "manakish", "منقوشة نوتيلا", 40, IMG.manakish),
+    it("mn14", "manakish", "منقوشة نوتيلا بالموز", 45, IMG.manakish),
+    it("mn15", "manakish", "منقوشة عيش بالجبنة", 50, IMG.manakish),
     /* adds */
     it("ad1", "adds", "تومية عادية — صغير", 14, IMG.diet),
     it("ad2", "adds", "تومية عادية — وسط", 30, IMG.diet),
@@ -427,11 +428,15 @@
     var tops = TOP.map(findItem).filter(Boolean);
     return '' +
       '<section>' +
-        '<a class="banner" href="#/menu">' +
-          '<div class="banner-txt"><span class="banner-chip">حسنين — قنا</span>' +
-          '<h1>شاورما سورية على الأصول</h1><p>ميدان الساعة، أمام المحكمة · من ١١ الصبح لـ ٣ الفجر</p>' +
-          '<span class="banner-cta">اطلب دلوقتي ‹</span></div>' +
-          '<div class="banner-art"><img src="assets/images/menu/sand-f.webp" alt="" loading="lazy"></div>' +
+        '<a class="poster" href="#/menu">' +
+          '<img class="poster-bg" src="assets/images/menu/arabi-f.webp" alt="" loading="eager">' +
+          '<div class="poster-in">' +
+            '<img class="poster-logo" src="brand/hassanin-logo.svg" alt="" width="64" height="64">' +
+            '<span class="poster-chip">شاورما حسنين · قنا</span>' +
+            '<h1>معلمين في الشاورما<br>وكل المأكولات السورية</h1>' +
+            '<p>ميدان الساعة، أمام المحكمة · من ١١ الصبح لـ ٣ الفجر</p>' +
+            '<span class="poster-cta">اطلب دلوقتي ‹</span>' +
+          '</div>' +
         '</a>' +
       '</section>' +
       '<div class="sec-head"><h2>' + IC.menu + ' منيو حسنين</h2><a class="more" href="#/menu">عرض الكل</a></div>' +
@@ -488,7 +493,7 @@
   function renderTerms() {
     return '<div class="sec-head" style="margin-top:6px"><h2>الشروط والأحكام</h2><a class="more" href="#/">الرئيسية</a></div>' +
       '<div class="prose">' +
-        '<h3>الطلبات</h3><p>الطلب بيتبعت للمطعم على واتساب من خلال الموقع، والمطعم بيكلمك على الرقم اللي كتبته لتأكيد الطلب.</p>' +
+        '<h3>الطلبات</h3><p>الطلب بيوصل على طول لشاشة الكاشير في المطعم، والمطعم بيكلمك على الرقم اللي كتبته لتأكيد الطلب.</p>' +
         '<h3>الأسعار</h3><p>الأسعار بالجنيه المصري زي ما هي مكتوبة في منيو المطعم.</p>' +
         '<h3>الطلب والتوصيل</h3><p>الطلب بيتبعت للمطعم على طول، والمطعم بيكلمك على تليفونك لتأكيد العنوان ووقت التوصيل. الدفع عند الاستلام. التوصيل داخل قنا.</p>' +
         '<h3>الصور</h3><p>صور الأصناف توضيحية، والصور الفعلية بتتحدّث من إدارة المطعم.</p>' +
@@ -522,7 +527,7 @@
         '<div class="bill-row bill-total"><span>الإجمالي</span><b>' + money(last.total) + ' ج.م</b></div></div>' +
         '<ul class="track-lines">' + lines + '</ul>' +
         '<a class="btn btn-ghost btn-wide" href="tel:+201010603102">اتصل بالمطعم</a>' +
-        '<p class="note">الطلبات في النسخة التجريبية دي بتتبعت على واتساب المطعم، والتتبع بيتحدّث بتأكيد المطعم على التليفون.</p>' +
+        '<p class="note">الطلبات في النسخة التجريبية دي بتوصل لشاشة الكاشير في المطعم، والتتبع بيتحدّث بتأكيد المطعم على التليفون.</p>' +
       '</div>';
   }
 

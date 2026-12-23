@@ -1,5 +1,5 @@
 /* حسنين — service worker: تخزين هيكل الموقع والصور عشان يفتح بسرعة وبدون نت. */
-var V = "hassanin-v14";
+var V = "hassanin-v15";
 var SHELL = [
   "./",
   "index.html",

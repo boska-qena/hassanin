@@ -1406,7 +1406,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما فراخ — وسط",
    "p": 155,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1414,7 +1414,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما فراخ — كبير",
    "p": 200,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1422,7 +1422,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما ميكس — وسط",
    "p": 165,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1430,7 +1430,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما ميكس — كبير",
    "p": 210,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1438,7 +1438,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما لحمة — وسط",
    "p": 175,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1446,7 +1446,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شاورما لحمة — كبير",
    "p": 220,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1454,7 +1454,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا كريسبي — وسط",
    "p": 160,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1462,7 +1462,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا كريسبي — كبير",
    "p": 210,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1470,7 +1470,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا زنجر — وسط",
    "p": 162,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1478,7 +1478,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا زنجر — كبير",
    "p": 212,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1486,7 +1486,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شيش طاووق — وسط",
    "p": 160,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1494,7 +1494,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا شيش طاووق — كبير",
    "p": 210,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1502,7 +1502,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا سجق — وسط",
    "p": 150,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1510,7 +1510,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا سجق — كبير",
    "p": 199,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1518,7 +1518,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا مارجريتا — وسط",
    "p": 150,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1526,7 +1526,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا مارجريتا — كبير",
    "p": 199,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1534,7 +1534,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا ميكس جبن — وسط",
    "p": 150,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1542,7 +1542,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا ميكس جبن — كبير",
    "p": 199,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1550,7 +1550,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا الفصول الأربعة — وسط",
    "p": 150,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1558,7 +1558,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا الفصول الأربعة — كبير",
    "p": 199,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1566,7 +1566,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا تونة — وسط",
    "p": 150,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1574,7 +1574,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا تونة — كبير",
    "p": 199,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1582,7 +1582,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا نوتيلا — وسط",
    "p": 105,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1590,7 +1590,7 @@ window.HSN_CONFIG = {
    "c": "pizza",
    "n": "بيتزا نوتيلا — كبير",
    "p": 145,
-   "img": "arabi-m",
+   "img": "pizza",
    "on": true
   },
   {
@@ -1598,7 +1598,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة شاورما فراخ",
    "p": 60,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1606,7 +1606,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة شاورما ميكس",
    "p": 65,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1614,7 +1614,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة شاورما لحمة",
    "p": 70,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1622,7 +1622,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة شيش طاووق",
    "p": 55,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1630,7 +1630,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة سجق",
    "p": 55,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1638,7 +1638,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة جبنة كيري",
    "p": 50,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1646,7 +1646,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة سجق بالباكيري",
    "p": 60,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1654,7 +1654,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة ميكس جبن",
    "p": 50,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1662,7 +1662,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة موتزريلا",
    "p": 40,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1670,7 +1670,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة بطاطس",
    "p": 45,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1678,7 +1678,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة زعتر",
    "p": 30,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1686,7 +1686,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة زعتر بالعسل",
    "p": 40,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1694,7 +1694,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة نوتيلا",
    "p": 40,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1702,7 +1702,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة نوتيلا بالموز",
    "p": 45,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
@@ -1710,7 +1710,7 @@ window.HSN_CONFIG = {
    "c": "manakish",
    "n": "منقوشة عيش بالجبنة",
    "p": 50,
-   "img": "arabi-f",
+   "img": "manakish",
    "on": true
   },
   {
