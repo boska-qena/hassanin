@@ -286,9 +286,11 @@
     fr.readAsDataURL(f);
   });
 
-  $("impFile").addEventListener("change", function () {
-    var f = this.files && this.files[0];
-    this.value = "";
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "impFile") return;
+    var inp = e.target;
+    var f = inp.files && inp.files[0];
+    inp.value = "";
     if (!f) return;
     var fr = new FileReader();
     fr.onload = function () {
@@ -296,7 +298,7 @@
         var d = JSON.parse(fr.result);
         if (!d.items || !d.cats) throw new Error("bad");
         M = d; mark(); render(); toast("النسخة اتحمّلت — اضغط حفظ");
-      } catch (e) { toast("الملف مش نسخة منيو صالحة"); }
+      } catch (err) { toast("الملف مش نسخة منيو صالحة"); }
     };
     fr.readAsText(f);
   });
