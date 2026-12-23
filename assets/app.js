@@ -943,7 +943,9 @@
         paintBill(); refreshSend();
       });
     }
-    coMap.setView([lat, lon], Math.max(coMap.getZoom(), 15));
+    try {
+      coMap.fitBounds([[REST.lat, REST.lon], [lat, lon]], { padding: [40, 40], maxZoom: 16 });
+    } catch (e) { coMap.setView([lat, lon], 15); }
   }
   function initCoMap() {
     if (coMap || !window.L) return;
@@ -953,7 +955,8 @@
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19, attribution: '&copy; OpenStreetMap'
     }).addTo(coMap);
-    window.L.marker([REST.lat, REST.lon]).addTo(coMap).bindTooltip("مطعم حسنين", { permanent: false });
+    var restIcon = window.L.divIcon({ className: "pin-rest", html: "", iconSize: [16, 16] });
+    window.L.marker([REST.lat, REST.lon], { icon: restIcon }).addTo(coMap).bindTooltip("مطعم حسنين", { permanent: false });
     coMap.on("click", function (e) { setCoPin(e.latlng.lat, e.latlng.lng); });
     if (pin) setCoPin(pin.lat, pin.lon);
     setTimeout(function () { coMap.invalidateSize(); }, 150);
