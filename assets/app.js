@@ -957,6 +957,7 @@
     coMap.on("click", function (e) { setCoPin(e.latlng.lat, e.latlng.lng); });
     if (pin) setCoPin(pin.lat, pin.lon);
     setTimeout(function () { coMap.invalidateSize(); }, 150);
+    setTimeout(function () { coMap.invalidateSize(); }, 600);
   }
   function parseMapsLink(v) {
     var t = String(v || "");
