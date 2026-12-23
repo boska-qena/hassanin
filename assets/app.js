@@ -392,7 +392,7 @@
     var ph = photoOf(item);
     return '' +
       '<article class="dish" data-act="item" data-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="' + esc(item.n) + '">' +
-        '<div class="thumb">' + (ph ? '<img src="' + ph + '" alt="' + esc(item.n) + '" loading="lazy" decoding="async">' : '<span class="thumb-ph">' + IC.plate + '</span>') + '</div>' +
+        '<div class="thumb">' + (ph ? '<img src="' + esc(ph) + '" alt="' + esc(item.n) + '" loading="lazy" decoding="async">' : '<span class="thumb-ph">' + IC.plate + '</span>') + '</div>' +
         '<div class="dish-body">' +
           '<h3>' + esc(item.n) + '</h3>' +
           '<div class="dish-foot"><span class="price">' + money(item.p) + ' <small>ج.م</small></span>' +
@@ -405,7 +405,7 @@
     var ph = photoOf(item);
     return '' +
       '<article class="best-card" data-act="item" data-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="' + esc(item.n) + '">' +
-        '<div class="best-art">' + (ph ? '<img src="' + ph + '" alt="' + esc(item.n) + '" loading="lazy" decoding="async">' : '<span class="ph">' + IC.plate + '</span>') + '</div>' +
+        '<div class="best-art">' + (ph ? '<img src="' + esc(ph) + '" alt="' + esc(item.n) + '" loading="lazy" decoding="async">' : '<span class="ph">' + IC.plate + '</span>') + '</div>' +
         '<div class="best-body">' +
           '<h3>' + esc(item.n) + '</h3>' +
           '<p class="best-cat">' + esc(catLabel(item.c)) + '</p>' +
@@ -419,7 +419,7 @@
     var first = ITEMS.filter(function (x) { return x.c === c.id && photoOf(x); })[0];
     var ph = first ? photoOf(first) : "";
     return '<a class="cat" href="#/cat/' + esc(c.id) + '">' +
-      '<span class="cat-img">' + (ph ? '<img src="' + ph + '" alt="" loading="lazy">' : '<span class="cat-ph">' + IC.plate + '</span>') + '</span>' +
+      '<span class="cat-img">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : '<span class="cat-ph">' + IC.plate + '</span>') + '</span>' +
       '<span class="cat-lbl">' + esc(c.label) + '</span></a>';
   }
 
@@ -835,7 +835,7 @@
       toast(msg || "الطلب ما وصلش للمطعم — جرّب تاني");
       refreshSend();
     }
-    if (!API) { showDone(order.no); return; }
+    if (!API) { showFail("مفيش اتصال بالسيرفر — الطلب ما اتبعتش. كلّم المطعم على 01010603102"); return; }
     sendBtn.disabled = true;
     sendBtn.textContent = "بنبعت الطلب…";
     fetch(API + "/api/order", {

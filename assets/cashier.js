@@ -81,6 +81,8 @@
     opts.headers = Object.assign({ "X-Pin": PIN }, opts.headers || {});
     return fetch(API + path, opts).then(function (r) {
       if (r.status === 401) { var e = new Error("pin"); e.pin = true; throw e; }
+      if (r.status === 429) { var l = new Error("locked"); l.locked = true; throw l; }
+      if (r.ok === false) { var g = new Error("http " + r.status); g.http = r.status; throw g; }
       return r.json();
     });
   }
@@ -112,6 +114,7 @@
       })
       .catch(function (e) {
         if (e && e.pin) { lock("رقم السر غلط أو اتغير."); return; }
+        if (e && e.locked) { setStat("محاولات كتير — الشاشة مقفولة ربع ساعة. الطلبات اللي تحت مش محدّثة.", false); return; }
         setStat("مفيش اتصال بالسيرفر — بيعيد المحاولة…", false);
       });
   }

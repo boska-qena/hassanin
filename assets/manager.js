@@ -70,7 +70,7 @@
     var chips = '<div class="chipset"><button class="chip ' + (filterCat === "all" ? "on" : "") + '" data-cat="all" type="button">كل الأصناف</button>' +
       cats.map(function (c) {
         var n = M.items.filter(function (i) { return i.c === c.id; }).length;
-        return '<button class="chip ' + (filterCat === c.id ? "on" : "") + '" data-cat="' + c.id + '" type="button">' + esc(c.label) + " (" + n + ")</button>";
+        return '<button class="chip ' + (filterCat === c.id ? "on" : "") + '" data-cat="' + esc(c.id) + '" type="button">' + esc(c.label) + " (" + n + ")</button>";
       }).join("") + "</div>";
 
     var list = M.items.filter(function (i) {
@@ -79,12 +79,12 @@
       return true;
     });
     var rows = list.map(function (it) {
-      return '<div class="f-item ' + (it.on === false ? "off" : "") + '" data-id="' + it.id + '">' +
-        '<img class="thumb" src="' + esc(photo(it)) + '" alt="" data-photo="' + it.id + '" title="تغيير الصورة">' +
-        '<div class="f-name"><input value="' + esc(it.n) + '" data-f="n" data-id="' + it.id + '" aria-label="اسم الصنف"></div>' +
-        '<div class="f-price"><input type="number" min="0" step="1" value="' + (it.p || 0) + '" data-f="p" data-id="' + it.id + '" aria-label="السعر"></div>' +
-        '<button class="btn sm ' + (it.on === false ? "acc" : "gh") + '" style="color:' + (it.on === false ? "#fff" : "#5a4f45") + ';border-color:#cfc3b1" data-tog="' + it.id + '" type="button">' + (it.on === false ? "مخفي" : "ظاهر") + "</button>" +
-        '<button class="btn sm" style="background:#efe7d9;color:#8a3b2a" data-del="' + it.id + '" type="button">حذف</button>' +
+      return '<div class="f-item ' + (it.on === false ? "off" : "") + '" data-id="' + esc(it.id) + '">' +
+        '<img class="thumb" src="' + esc(photo(it)) + '" alt="" data-photo="' + esc(it.id) + '" title="تغيير الصورة">' +
+        '<div class="f-name"><input value="' + esc(it.n) + '" data-f="n" data-id="' + esc(it.id) + '" aria-label="اسم الصنف"></div>' +
+        '<div class="f-price"><input type="number" min="0" step="1" value="' + (it.p || 0) + '" data-f="p" data-id="' + esc(it.id) + '" aria-label="السعر"></div>' +
+        '<button class="btn sm ' + (it.on === false ? "acc" : "gh") + '" style="color:' + (it.on === false ? "#fff" : "#5a4f45") + ';border-color:#cfc3b1" data-tog="' + esc(it.id) + '" type="button">' + (it.on === false ? "مخفي" : "ظاهر") + "</button>" +
+        '<button class="btn sm" style="background:#efe7d9;color:#8a3b2a" data-del="' + esc(it.id) + '" type="button">حذف</button>' +
         "</div>";
     }).join("") || '<p class="hint">مفيش أصناف بالفلتر ده.</p>';
 
