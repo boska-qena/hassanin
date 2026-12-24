@@ -836,6 +836,8 @@
       refreshSend();
     }
     if (!API) { showFail("مفيش اتصال بالسيرفر — الطلب ما اتبعتش. كلّم المطعم على 01010603102"); return; }
+    if (sending) return;
+    sending = true;
     sendBtn.disabled = true;
     sendBtn.textContent = "بنبعت الطلب…";
     fetch(API + "/api/order", {
@@ -849,6 +851,7 @@
       })
       .catch(function () { showFail("مفيش اتصال — الطلب ما اتبعتش، جرّب تاني"); })
       .then(function () {
+        sending = false;
         sendBtn.textContent = "أرسل الطلب";
         sendBtn.disabled = false;
         refreshSend();
@@ -917,7 +920,7 @@
   });
 
   /* ---------- خريطة العميل ---------- */
-  var coMap = null, coMarker = null, coIcon = null, mapsLinkVal = "";
+  var coMap = null, coMarker = null, coIcon = null, mapsLinkVal = "", sending = false;
 
   function kmBetween(a, b) {
     var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLon = (b.lon - a.lon) * Math.PI / 180;

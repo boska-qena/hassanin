@@ -133,7 +133,7 @@
 
   /* ---------- تبويب بيانات المطعم ---------- */
   function infoHTML() {
-    var r = M.restaurant || {}, s = M.settings || {};
+    var r = M.restaurant || {}, s = (M.settings = M.settings || {});
     return '<div class="card"><h3>بيانات المطعم</h3><div class="row">' +
       '<div style="flex:2"><label>اسم المطعم</label><input value="' + esc(r.name) + '" data-rf="name"></div>' +
       '<div style="flex:1"><label>الجملة التعريفية</label><input value="' + esc(r.tagline) + '" data-rf="tagline"></div></div>' +
@@ -144,6 +144,10 @@
       '<div class="card"><h3>إعدادات الطلب</h3><div class="row">' +
       '<div><label>أقل قيمة طلب (ج.م)</label><input type="number" min="0" value="' + (s.minOrder || 0) + '" data-sf="minOrder"></div>' +
       '<div><label>المطعم مقفول مؤقتاً؟</label><select data-sf="closed"><option value="0"' + (!s.closed ? " selected" : "") + '>مفتوح</option><option value="1"' + (s.closed ? " selected" : "") + '>مقفول</option></select></div></div>' +
+      '<div class="row" style="margin-top:10px"><div><label>يفتح الساعة</label><input type="time" value="' + esc((s.hours && s.hours.open) || "11:00") + '" data-sf="hoursOpen"></div>' +
+      '<div><label>يقفل الساعة</label><input type="time" value="' + esc((s.hours && s.hours.close) || "03:00") + '" data-sf="hoursClose"></div>' +
+      '<div><label>يفتح الجمعة</label><input type="time" value="' + esc((s.hours && s.hours.fridayOpen) || "13:00") + '" data-sf="hoursFri"></div></div>' +
+      '<p class="hint">الموقع بيمنع الطلبات برة المواعيد دي (بتوقيت القاهرة).</p>' +
       '<div style="margin-top:10px"><label>رسالة للعملاء فوق المنيو (اختياري)</label><input value="' + esc(s.note || "") + '" data-sf="note" placeholder="مثال: التوصيل متاح من ١ ظهراً"></div></div>' +
       '<div class="card"><h3>حساب التوصيل</h3><p class="hint">التوصيل بيتحسب بالمسافة على الخريطة: سعر الكيلو × المسافة، وأقل حاجة الرسوم اللي تحت.</p><div class="row">' +
       '<div><label>سعر الكيلو (ج.م)</label><input type="number" min="0" step="1" value="' + (s.deliveryPerKm != null ? s.deliveryPerKm : 10) + '" data-sf="deliveryPerKm"></div>' +
@@ -198,6 +202,12 @@
       if (t.dataset.sf === "minOrder") M.settings.minOrder = Math.max(0, parseInt(t.value || "0", 10) || 0);
       else if (t.dataset.sf === "deliveryPerKm" || t.dataset.sf === "deliveryMin") M.settings[t.dataset.sf] = Math.max(0, parseInt(t.value || "0", 10) || 0);
       else if (t.dataset.sf === "closed") M.settings.closed = t.value === "1";
+      else if (t.dataset.sf === "hoursOpen" || t.dataset.sf === "hoursClose" || t.dataset.sf === "hoursFri") {
+        M.settings.hours = M.settings.hours || {};
+        if (t.dataset.sf === "hoursOpen") M.settings.hours.open = t.value || "11:00";
+        if (t.dataset.sf === "hoursClose") M.settings.hours.close = t.value || "03:00";
+        if (t.dataset.sf === "hoursFri") M.settings.hours.fridayOpen = t.value || "13:00";
+      }
       else M.settings[t.dataset.sf] = t.value;
       mark(); return;
     }
