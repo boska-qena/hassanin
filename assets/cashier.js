@@ -57,6 +57,22 @@
       if (audio.state === "suspended") audio.resume();
     } catch (e) {}
   }
+  function soundBlocked() { return !audio || audio.state !== "running"; }
+  function showSoundHint() {
+    if (!soundOn) return;
+    if (document.getElementById("soundHint")) return;
+    var b = document.createElement("button");
+    b.id = "soundHint"; b.type = "button"; b.textContent = "🔔 دوس هنا لتشغيل صوت الطلبات";
+    b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:99;padding:10px 18px;border-radius:999px;border:0;background:#c9a227;color:#2c0c0a;font-weight:800;font-size:14px;box-shadow:0 10px 22px rgba(0,0,0,.35)";
+    b.addEventListener("click", function () {
+      unlockAudio();
+      setTimeout(function () {
+        beep(1);
+        if (!soundBlocked()) b.remove();
+      }, 120);
+    });
+    document.body.appendChild(b);
+  }
   function beep(times) {
     if (!soundOn) return;
     unlockAudio();
@@ -110,7 +126,7 @@
         });
         orders = list;
         render();
-        if (news) { beep(3); toast("طلب جديد: " + (list[0] ? list[0].code : "")); }
+        if (news) { beep(3); if (soundBlocked()) showSoundHint(); toast("طلب جديد: " + (list[0] ? list[0].code : "")); }
       })
       .catch(function (e) {
         if (e && e.pin) { lock("رقم السر غلط أو اتغير."); return; }
@@ -220,6 +236,28 @@
     return false;
   }
 
+  function daySum() {
+    var now = new Date();
+    var key = now.toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+    var n = 0, money = 0;
+    orders.forEach(function (o) {
+      if (o.status === "cancel") return;
+      var d = new Date(o.at);
+      var k = isNaN(d) ? "" : d.toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+      if (k !== key) return;
+      n++; money += Number(o.total) || 0;
+    });
+    var el = document.getElementById("daySum");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "daySum";
+      el.style.cssText = "margin:8px 12px 0;padding:8px 12px;border-radius:12px;background:#f7efe2;border:1px solid #e6d7c0;font-size:13px;font-weight:700;color:#4a3a2a;text-align:center";
+      var bar = document.querySelector(".topbar") || document.body;
+      if (bar && bar.parentNode) bar.parentNode.insertBefore(el, bar.nextSibling); else document.body.appendChild(el);
+    }
+    el.textContent = "النهاردة: " + n + " طلب · " + money + " ج.م (من غير الملغي)";
+  }
+
   function render() {
     var g = { new: [], cooking: [], ready: [], done: [] };
     orders.forEach(function (o) {
@@ -231,6 +269,7 @@
     $("lCook").innerHTML = g.cooking.map(card).join("") || '<div class="empty">مفيش حاجة تحت التحضير</div>';
     $("lReady").innerHTML = g.ready.map(card).join("") || '<div class="empty">مفيش حاجة جاهزة</div>';
     $("lDone").innerHTML = g.done.slice(0, 12).map(card).join("") || '<div class="empty">لسه مفيش تسليم</div>';
+    try { daySum(); } catch (e) {}
     $("cNew").textContent = g["new"].length;
     $("cCook").textContent = g.cooking.length;
     $("cReady").textContent = g.ready.length;
@@ -328,6 +367,7 @@
   function start() {
     $("gate").style.display = "none";
     unlockAudio();
+    setTimeout(function () { if (soundOn && soundBlocked()) showSoundHint(); }, 1200);
     load(true);
     if (timer) clearInterval(timer);
     timer = setInterval(function () { load(false); }, 5000);

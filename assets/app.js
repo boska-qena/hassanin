@@ -837,6 +837,12 @@
     }
     if (!API) { showFail("مفيش اتصال بالسيرفر — الطلب ما اتبعتش. كلّم المطعم على 01010603102"); return; }
     if (sending) return;
+    var chk = revalidateCart();
+    if (chk.changed.length || chk.removed) {
+      paintCart();
+      showFail(chk.changed.length ? "أسعار بعض الأصناف اتغيّرت — راجع السلة واضغط إرسال تاني" : "فيه أصناف اتشالت من المنيو — راجع السلة");
+      return;
+    }
     sending = true;
     sendBtn.disabled = true;
     sendBtn.textContent = "بنبعت الطلب…";
@@ -1113,6 +1119,22 @@
   var shopNote = "";
   var shopClosed = false;
 
+  function revalidateCart() {
+    var byId = {}, changed = [], removed = 0;
+    ITEMS.forEach(function (i) { byId[i.id] = i; });
+    Object.keys(cart).forEach(function (k) {
+      var it = byId[k];
+      if (!it) { delete cart[k]; removed++; return; }
+      if (Number(it.p) !== Number(cart[k].p) || String(it.n) !== String(cart[k].n)) {
+        changed.push(it.n);
+        cart[k].p = Number(it.p);
+        cart[k].n = String(it.n);
+      }
+    });
+    if (changed.length || removed) save();
+    return { changed: changed, removed: removed };
+  }
+
   function applyMenu(d) {
     if (!d || !d.items || !d.cats || !d.items.length) return;
     var onCats = d.cats.filter(function (c) { return c.on !== false; });
@@ -1127,10 +1149,10 @@
       var zs = d.zones.filter(function (z) { return z.on !== false; });
       if (zs.length) ZONES = zs.map(function (z) { return { id: z.id, name: z.name, fee: z.fee, ph: 1 }; });
     }
-    var ids = {};
-    ITEMS.forEach(function (i) { ids[i.id] = 1; });
-    Object.keys(cart).forEach(function (k) { if (!ids[k]) delete cart[k]; });
+    var ch = revalidateCart();
     save();
+    if (ch.changed.length) toast("الأسعار اتحدّثت: " + ch.changed.slice(0, 2).join("، ") + (ch.changed.length > 2 ? " وغيرها" : "") + " — راجع السلة قبل ما تطلب");
+    if (ch.removed) toast("أصناف اتشالت من المنيو (" + ch.removed + ") — اتشالت من سلتك");
     if (zone && !ZONES.some(function (z) { return z.id === zone.id; })) zone = null;
     if (d.settings) {
       DEL.perKm = Number(d.settings.deliveryPerKm) || 10;

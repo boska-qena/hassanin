@@ -49,13 +49,14 @@
     fetch(API + "/api/menu", {
       method: "PUT",
       headers: { "Content-Type": "application/json", "X-Pin": PIN },
-      body: JSON.stringify(M)
+      body: JSON.stringify(Object.assign({}, M, { baseVersion: M.version || 0 }))
     }).then(function (r) {
       if (r.status === 401) throw new Error("pin");
       return r.json();
     }).then(function (d) {
       $("saveBtn").disabled = false;
-      if (d && d.ok) { clean(); toast("اتحفظ — التعديلات ظاهرة على الموقع والكاشير"); }
+      if (d && d.conflict) { toast("حد تاني عدّل المنيو بعد ما فتحت الصفحة — بنجيب آخر نسخة، راجع تعديلاتك وبعدين احفظ"); fetchMenu().then(function(d){ M = d; M.version = d.version || 0; render(); }); return; }
+      if (d && d.ok) { M.version = d.version || M.version; clean(); toast("اتحفظ — التعديلات ظاهرة على الموقع والكاشير"); }
       else toast((d && d.error) || "مش عارف أحفظ");
     }).catch(function (e) {
       $("saveBtn").disabled = false;
@@ -351,7 +352,7 @@
   }
   function start() {
     $("gate").style.display = "none";
-    fetchMenu().then(function (d) { M = d; if (!M.settings) M.settings = {}; render(); clean(); });
+    fetchMenu().then(function (d) { M = d; M.version = d.version || 0; if (!M.settings) M.settings = {}; render(); clean(); });
   }
   $("pinBtn").addEventListener("click", function () {
     var v = String($("pin").value || "").replace(/[^\d]/g, "");
