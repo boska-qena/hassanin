@@ -999,13 +999,53 @@
   }
   (function () {
     var my = document.getElementById("myLoc");
+    function inAppBrowser() {
+      var ua = String(navigator.userAgent || "");
+      return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Twitter/i.test(ua);
+    }
+    function locHelp(msg, show) {
+      var el = document.getElementById("locHelp");
+      if (!el) return;
+      if (!show) { el.hidden = true; el.textContent = ""; return; }
+      el.hidden = false;
+      el.textContent = msg;
+    }
+    function geoFail(code) {
+      var inApp = inAppBrowser();
+      if (inApp) {
+        locHelp("انت فاتح اللينك من جوّه فيسبوك/إنستجرام، والمتصفح ده بيمنع تحديد الموقع. افتح اللينك في كروم أو سفاري واسمح بالموقع، أو دوس على الخريطة تحت وحدد مكانك بإيدك، أو الصق رابط من خرائط جوجل.", true);
+        return;
+      }
+      if (code === 1) {
+        locHelp("المتصفح رفض تحديد الموقع. تقدر تسمح بالموقع من إعدادات المتصفح وتجرّب تاني، أو دوس على الخريطة تحدد مكانك بإيدك، أو الصق رابط من خرائط جوجل.", true);
+      } else if (code === 3) {
+        locHelp("تحديد الموقع خد وقت طويل. جرّب تاني، أو دوس على الخريطة تحدد مكانك بإيدك، أو الصق رابط من خرائط جوجل.", true);
+      } else {
+        locHelp("مش قادرين نحدد موقعك دلوقتي. دوس على الخريطة تحدد مكانك بإيدك، أو الصق رابط من خرائط جوجل.", true);
+      }
+    }
     if (my) my.addEventListener("click", function () {
-      if (!navigator.geolocation) { toast("جهازك مش بيدعم تحديد الموقع"); return; }
+      my.disabled = false;
+      if (!navigator.geolocation) {
+        locHelp("المتصفح ده مش بيدعم تحديد الموقع. دوس على الخريطة تحدد مكانك بإيدك، أو الصق رابط من خرائط جوجل.", true);
+        toast("حدد مكانك على الخريطة أو الصق لينك");
+        return;
+      }
+      locHelp("", false);
       my.disabled = true;
+      var done = false;
+      var guard = setTimeout(function () { if (!done) { done = true; my.disabled = false; geoFail(3); } }, 7000);
       navigator.geolocation.getCurrentPosition(function (pos) {
-        my.disabled = false;
+        if (done) return;
+        done = true; clearTimeout(guard); my.disabled = false;
+        locHelp("", false);
         setCoPin(pos.coords.latitude, pos.coords.longitude);
-      }, function () { my.disabled = false; toast("مش قادرين ناخد موقعك — دوس على الخريطة أو الصق رابط."); }, { enableHighAccuracy: true, timeout: 9000 });
+      }, function (err) {
+        if (done) return;
+        done = true; clearTimeout(guard); my.disabled = false;
+        geoFail(err && err.code);
+        toast("مش قادرين ناخد موقعك — حدد على الخريطة أو الصق لينك");
+      }, { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 });
     });
     var lk = document.getElementById("mapsLink");
     if (lk) lk.addEventListener("change", function () {
